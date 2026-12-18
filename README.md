@@ -1,7 +1,7 @@
 # Dealing with Files and Directories
 
 
-`FileAndDirs` is a member of the APLTree library. The library is a collection of Tatin packages designed to help the Dyalog APL programmer. Search GitHub for "apltree" and you will find solutions to many everyday problems that Dyalog APL programmers may face.
+`FilesAndDirs` is a member of the APLTree library. The library is a collection of Tatin packages designed to help the Dyalog APL programmer. Search GitHub for "apltree" and you will find solutions to many everyday problems that Dyalog APL programmers may face.
 
 **Note:** `FilesAndDirs` releases are published as [Tatin](https://tatin.dev "Link to the principal Tatin Registry") packages, see there.
 
@@ -24,9 +24,9 @@ Almost. As it turns out, there are a few occasions when you still have to use th
  * Setting properties like `Directory` in the `FileBox` GUI object
  * ... (there are probably more!)
 
-For this reason since version 1.3 all `FilesAndDirs` functions accept both the `/` and the `\` characters as directory separators, but when returning a result that is a path name, they will always make sure that the correct separator for the given operating system is used.
+For this reason all `FilesAndDirs` functions accept both the `/` and the `\` characters as directory separators, but when returning a result that is a path name, they will always make sure that the correct separator for the given operating system is used.
 
-This is the reason why `FilesAndDirs` comes with functions like `Exists`, `CreateFile`, `DeleteFile` and even `NNAMES` and `NCREATE`: they don't do much more than their system function equivalents except to normalize any filename and directory name.
+This is the reason why `FilesAndDirs` comes with functions like `Exists`, `DeleteFile`, `MkDir` and even `NNAMES` and `NCREATE`: they don't do much more than their system function equivalents except to normalize any filename and directory name.
 
 Of course this means that on Linux and Mac OS, `FilesAndDirs` cannot handle names containing a `\`, but if you are trying to write platform independent code, you are not allowed to do this anyway, and probably shouldn't even if you don't have to.
 
