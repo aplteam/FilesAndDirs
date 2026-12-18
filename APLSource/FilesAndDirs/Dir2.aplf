@@ -40,25 +40,7 @@
  parms.depth←¯1
  parms.type←0
  :If 0<⎕NC'parms_'
-     :If {(0=≡⍵)∧326=⎕DR ⍵}parms_
-         :If {2::0 ⋄ 1⊣⍵.⎕NL 2}parms_
-             {}parms.{{⍎⍺,'←⍵'}/⍵}¨parms_.({⍵(⍎⍵)}¨↓⎕NL 2)
-             'Invalid parameter'⎕SIGNAL 11/⍨∨/~(' '~¨⍨↓parms.⎕NL 2)∊'follow' 'recurse' 'type' 'depth'
-         :Else
-             parms_←,⊂∘,⍣(2=|≡parms_)⊣parms_
-             'Invalid parameter'⎕SIGNAL 11/⍨0∊(⊃¨parms_)∊(' '~¨⍨↓parms.⎕NL 2)
-             parms.{{⍎⍺,'←⍵'}/⍵}¨parms_
-         :EndIf
-     :Else
-         :If {2::0 ⋄ 1⊣⍵.⎕NL 2}parms_
-             {}parms.{{⍎⍺,'←⍵'}/⍵}¨parms_.({⍵(⍎⍵)}¨↓⎕NL 2)
-             'Invalid parameter'⎕SIGNAL 11/⍨∨/~(' '~¨⍨↓parms.⎕NL 2)∊'follow' 'recursive' 'type' 'recursiveCall' 'depth'
-         :Else
-             parms_←,⊂∘,⍣(2=|≡parms_)⊣parms_
-             'Invalid parameter'⎕SIGNAL 11/⍨0∊(⊃¨parms_)∊' '~¨⍨↓parms.⎕NL 2
-             parms.{{⍎⍺,'←⍵'}/⍵}¨parms_
-         :EndIf
-     :EndIf
+     parms SetParms parms_
  :EndIf
  :If 0=≢path ⋄ :OrIf (,'.')≡,path
      path←PWD,CurrentSep

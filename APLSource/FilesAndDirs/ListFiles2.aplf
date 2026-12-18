@@ -1,7 +1,8 @@
  r←{parms_}ListFiles2 path;buff;part1;part2;parms;options
 ⍝ Lists all files (but nothing else) in `path`.\\
 ⍝ `path` must of course be a directory.
-⍝ You can pass a namespace with parameters `recurse' (default: 0) and `depth (default: 0) set.
+⍝ You can pass a namespace with parameters `recurse` (default: 0) and `depth` (default: ¯1) set;
+⍝ any other name signals "Invalid parameter".
 ⍝ See the `⎕NINFO` documentation for details on these parameters.\\
 ⍝ Alternatively you can specify these as key-values pairs like this:
 ⍝ ```
@@ -15,20 +16,7 @@
  parms.recurse←0
  parms.depth←¯1
  :If 0<⎕NC'parms_'
-     :If {(0=≡⍵)∧326=⎕DR ⍵}parms_
-         :If 0<≢parms_.⎕NL 2
-             'parms'⎕NS(⊂'parms_.'),¨↓parms_.⎕NL 2
-         :EndIf
-     :Else
-         :If {2::0 ⋄ 1⊣⍵.⎕NL 2}parms_
-             {}parms.{{⍎⍺,'←⍵'}/⍵}¨parms_.({⍵(⍎⍵)}¨↓⎕NL 2)
-             'Invalid parameter'⎕SIGNAL 11/⍨∨/~(' '~¨⍨↓parms.⎕NL 2)∊'recursive' 'depth'
-         :Else
-             parms_←,⊂∘,⍣(2=|≡parms_)⊣parms_
-             'Invalid parameter'⎕SIGNAL 11/⍨0∊(⊃¨parms_)∊' '~¨⍨↓parms.⎕NL 2
-             parms.{{⍎⍺,'←⍵'}/⍵}¨parms_
-         :EndIf
-     :EndIf
+     parms SetParms parms_
  :EndIf
  :If ∧/~'?*'∊1⊃⎕NPARTS path
      path←AddTrailingSep path
