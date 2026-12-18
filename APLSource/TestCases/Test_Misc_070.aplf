@@ -1,5 +1,5 @@
  R←Test_Misc_070(stopFlag batchFlag);qdmx;tempDir;⎕TRAP
-⍝ Exercise `IsDirEmpty`
+⍝ IsDirEmpty tells empty from non-empty directories, including names with a blank and a single quote.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -15,6 +15,10 @@
  →T.GoToTidyUp~##.FilesAndDirs.IsDirEmpty tempDir,'/suDir-level-1/suDir-level-2'
  ''⎕NPUT tempDir,'/suDir-level-1/suDir-level-2/.invisible'
  →T.GoToTidyUp ##.FilesAndDirs.IsDirEmpty tempDir,'/suDir-level-1/suDir-level-2'
+ ##.FilesAndDirs.MkDir tempDir,'/it''s a dir'
+ →T.GoToTidyUp~##.FilesAndDirs.IsDirEmpty tempDir,'/it''s a dir'
+ ''⎕NPUT tempDir,'/it''s a dir/file'
+ →T.GoToTidyUp ##.FilesAndDirs.IsDirEmpty tempDir,'/it''s a dir'
 
  :Trap 6
      {}##.FilesAndDirs.IsDirEmpty tempDir,'/does-not-exist'
