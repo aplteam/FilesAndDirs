@@ -37,10 +37,8 @@
          options,←⊂'Recurse'(parms.(recurse,depth))
      :EndIf
  :EndIf
- buff←(0 1)⎕NINFO⍠options⊣path
- :If 0=≢buff
-     r←''
- :Else
-     r←(2=1⊃buff)/0⊃buff
-     r←NormalizePath r
+ buff←(0 1)⎕NINFO⍠options⊣path       ⍝ Always two items (names and types), each empty when nothing matches
+ r←''
+ :If 0<≢buff←(2=1⊃buff)/0⊃buff
+     r←NormalizePath buff
  :EndIf

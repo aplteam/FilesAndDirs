@@ -1,0 +1,11 @@
+ R←Test_ListFiles2_006(stopFlag batchFlag);⎕TRAP;path
+⍝ ListFiles2 returns an empty vector when nothing matches, and accepts an empty parameter namespace.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ path←##.CiderConfig.HOME,'/Tests/Test Dir/'
+ →T.PassesIf''≡##.FilesAndDirs.ListFiles2 path,'*.does-not-exist'
+ →T.PassesIf 1=≢(⎕NS'')##.FilesAndDirs.ListFiles2 path,'*.txt'     ⍝ Empty namespace: defaults apply, so no recursion
+
+ R←T._OK
+⍝Done
