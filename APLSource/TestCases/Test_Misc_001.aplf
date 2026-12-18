@@ -5,10 +5,10 @@
 
  :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
      workDir←##.FilesAndDirs.NormalizePath{⍵↓⍨1++/2>+\' '=⍵}APLTreeUtils2.DMB 4⊃⎕SH'Dir'
+     →T.PassesIf(⎕C workDir)≡⎕C ##.FilesAndDirs.PWD    ⍝ Windows ignores case, and the case PWD reports depends on how the current dir was set
  :Else
      workDir←⊃⎕SH'pwd'
+     →T.PassesIf workDir≡##.FilesAndDirs.PWD
  :EndIf
-
- →T.PassesIf workDir≡##.FilesAndDirs.PWD
 
  R←T._OK

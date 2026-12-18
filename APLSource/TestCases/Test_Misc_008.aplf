@@ -8,12 +8,13 @@
  :Select APLTreeUtils2.GetOperatingSystem ⍬
  :Case 'Win'
      buff←⊃⎕SH'cd'
+     →T.GoToTidyUp(⎕C currentDir)≢⎕C ##.FilesAndDirs.NormalizePath buff   ⍝ Windows ignores case, and the case PWD reports depends on how the current dir was set
  :CaseList 'Lin' 'Mac'
      buff←⊃⎕SH'pwd'
+     →T.GoToTidyUp currentDir≢##.FilesAndDirs.NormalizePath buff
  :Else
      .⍝ Huuh?!
  :EndSelect
- →T.GoToTidyUp currentDir≢##.FilesAndDirs.NormalizePath buff
  myTempDir←##.FilesAndDirs.GetTempPath,(⍕OS.GetPID),'_',(' '~⍨⍕⎕TS)
  :If ##.FilesAndDirs.IsDir myTempDir,'/aaa/b b/c'
  :AndIf 1≠↑##.FilesAndDirs.RmDir myTempDir

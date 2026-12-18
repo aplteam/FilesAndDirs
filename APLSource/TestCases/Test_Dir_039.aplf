@@ -7,10 +7,7 @@
  list←2↓¨⊃##.FilesAndDirs.Dir'./'
  list←('.'≠⊃¨list)/list
  :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
-     list2←⎕CMD'dir'
-     list2←∆CutFilesFromDirCommand list2
-     list2←APLTreeUtils2.DLB APLTreeUtils2.DTB list2
-     list2←{⍵↑⍨-¯1+(⌽⍵)⍳' '}¨list2
+     list2←⎕CMD'dir /B'                ⍝ Bare format: one name per line, so names with blanks survive
  :Else
      list2←⎕SH'ls'
  :EndIf
