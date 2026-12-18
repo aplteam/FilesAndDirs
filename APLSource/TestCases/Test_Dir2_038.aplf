@@ -1,5 +1,5 @@
  R←Test_Dir2_038(stopFlag batchFlag);⎕TRAP;list;list2
-⍝ Test the `Dir2` method recursively with depths←1. Should only return the given folder and its sub-folders and the content.
+⍝ Test the Dir2 method recursively with depths←1. Should only return the given folder and its sub-folders and the content.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

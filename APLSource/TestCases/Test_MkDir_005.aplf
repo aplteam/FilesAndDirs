@@ -1,5 +1,5 @@
  R←Test_MkDir_005(stopFlag batchFlag);⎕TRAP;target
-⍝ Test the `MkDir` method on a folder name that starts with "-"
+⍝ Test the MkDir method on a folder name that starts with "-"
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

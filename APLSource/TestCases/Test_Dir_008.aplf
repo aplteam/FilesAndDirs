@@ -1,5 +1,5 @@
  R←Test_Dir_008(stopFlag batchFlag);⎕TRAP;list
-⍝ Test the `Dir` method with wildcards in invalid places
+⍝ Test the Dir method with wildcards in invalid places
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

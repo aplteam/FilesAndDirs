@@ -1,5 +1,5 @@
  R←Test_Misc_008(stopFlag batchFlag);buff;currentDir;myTempDir;tempFile;⎕TRAP
-⍝ Test the `Cd` method
+⍝ Test the Cd method
 ⍝ ATTENTION: this function changes the current dir, so make sure it runs through
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed

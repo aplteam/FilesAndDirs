@@ -1,5 +1,5 @@
  R←Test_Dir2_037(stopFlag batchFlag);⎕TRAP;list;path;path2;Old;currentDir
-⍝ Test the `Dir2` method on "*.log'. Was once a bug.
+⍝ Test the Dir2 method on "*.log'. Was once a bug.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

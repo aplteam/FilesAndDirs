@@ -1,5 +1,5 @@
  R←Test_ListDirs2_006(stopFlag batchFlag);list;list2;tempDir;⎕TRAP
-⍝ Test the `ListDirs2` method on 'C:\'
+⍝ Test the ListDirs2 method on 'C:\'
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

@@ -1,5 +1,5 @@
  R←Test_Misc_018(stopFlag batchFlag);⎕TRAP;path
-⍝ Test `EnforceSlash`
+⍝ Test EnforceSlash
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

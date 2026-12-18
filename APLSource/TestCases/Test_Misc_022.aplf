@@ -1,5 +1,5 @@
  R←Test_Misc_022(stopFlag batchFlag);⎕TRAP;tempSubDir;buff;filename;qdmx;NEL
-⍝ Test the `NPUT` and `NGET` methods
+⍝ Test the NPUT and NGET methods
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

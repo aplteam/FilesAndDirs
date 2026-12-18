@@ -1,5 +1,5 @@
  R←Test_RmDir_102(stopFlag batchFlag);⎕TRAP;tempFolder;res
-⍝ Test the `RmDirByForce` method on a file rather than a folder
+⍝ Test the RmDirByForce method on a file rather than a folder
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

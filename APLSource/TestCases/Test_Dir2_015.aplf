@@ -1,5 +1,5 @@
  R←Test_Dir2_015(stopFlag batchFlag);⎕TRAP;list;parms;buff;type
-⍝ Test the `Dir2` method on exactly one file
+⍝ Test the Dir2 method on exactly one file
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

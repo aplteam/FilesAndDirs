@@ -1,5 +1,5 @@
  R←Test_Dir_032(stopFlag batchFlag);⎕TRAP;list;noOf
-⍝ Test the `Dir` method recursively with a restrictive file pattern
+⍝ Test the Dir method recursively with a restrictive file pattern
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

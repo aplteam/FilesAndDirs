@@ -1,5 +1,5 @@
  R←Test_Dir2_006(stopFlag batchFlag);⎕TRAP;parms;list1;list2
-⍝ Test the `Dir2` method on a symbolic link.
+⍝ Test the Dir2 method on a symbolic link.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

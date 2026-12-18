@@ -1,5 +1,5 @@
  R←Test_RmDir_100(stopFlag batchFlag);⎕TRAP;tempFolder;res
-⍝ Test the `RmDirByForce` method on a folder that carries read-only file
+⍝ Test the RmDirByForce method on a folder that carries read-only file
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

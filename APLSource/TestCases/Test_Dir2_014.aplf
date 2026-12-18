@@ -1,5 +1,5 @@
  R←Test_Dir2_014(stopFlag batchFlag);⎕TRAP;buff;type
-⍝ Test the `Dir2` method on a directory without trailing slash and "type".
+⍝ Test the Dir2 method on a directory without trailing slash and "type".
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

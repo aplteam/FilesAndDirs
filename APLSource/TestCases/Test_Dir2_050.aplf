@@ -1,5 +1,5 @@
  R←Test_Dir2_050(stopFlag batchFlag);⎕TRAP;path;qdmx
-⍝ Test the `Dir2` method recursively on a tree that contains at least one folder with right limitations
+⍝ Test the Dir2 method recursively on a tree that contains at least one folder with right limitations
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

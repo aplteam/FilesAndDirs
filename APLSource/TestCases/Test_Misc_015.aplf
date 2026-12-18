@@ -1,5 +1,5 @@
  R←Test_Misc_015(stopFlag batchFlag);⎕TRAP
-⍝ Test `GetNewLineCharsFor'
+⍝ Test GetNewLineCharsFor'
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

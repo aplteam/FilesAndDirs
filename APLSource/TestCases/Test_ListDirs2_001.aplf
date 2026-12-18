@@ -1,5 +1,5 @@
  R←Test_ListDirs2_001(stopFlag batchFlag);⎕TRAP;list;qdmx;parms
-⍝ Test the `ListDirs2` method
+⍝ Test the ListDirs2 method
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

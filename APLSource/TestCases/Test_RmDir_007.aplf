@@ -1,5 +1,5 @@
  R←Test_RmDir_007(stopFlag batchFlag);⎕TRAP;list;parms;rc;more;en;target
-⍝ Test the `RmDir` method on a directory that starts with a "-"
+⍝ Test the RmDir method on a directory that starts with a "-"
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

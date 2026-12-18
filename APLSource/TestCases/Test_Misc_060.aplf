@@ -1,5 +1,5 @@
  R←Test_Misc_060(stopFlag batchFlag);⎕TRAP;res
-⍝ Exercise all function that take a path with `.` as argument (was a bug)
+⍝ Exercise all function that take a path with . as argument (was a bug)
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

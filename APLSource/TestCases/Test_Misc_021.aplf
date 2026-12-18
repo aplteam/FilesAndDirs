@@ -1,5 +1,5 @@
  R←Test_Misc_021(stopFlag batchFlag);⎕TRAP;folder;path;tempSubDir;dmx
-⍝ Test the `GetTempSubFolder` method
+⍝ Test the GetTempSubFolder method
 ⍝ See also the test for the `GetTempFilename` method.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed

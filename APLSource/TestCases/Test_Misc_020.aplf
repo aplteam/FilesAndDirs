@@ -1,5 +1,5 @@
  R←Test_Misc_020(stopFlag batchFlag);⎕TRAP;extension;filename;path;tempFilename1;tempFilename2;tempFilename4;tempFilename3;tempFilename5
-⍝ Test the `GetTempFilename2` method
+⍝ Test the GetTempFilename2 method
 ⍝ See also the test for the `GetTempFilename` method.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed

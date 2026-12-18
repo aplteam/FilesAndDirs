@@ -1,5 +1,5 @@
  R←Test_MkDir_002(stopFlag batchFlag);⎕TRAP;myTempPath;success
-⍝ Test the `MkDir` method on an already existent directory
+⍝ Test the MkDir method on an already existent directory
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

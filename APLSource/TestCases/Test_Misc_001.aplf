@@ -1,5 +1,5 @@
  R←Test_Misc_001(stopFlag batchFlag);⎕TRAP;parms;workDir
-⍝ Test the `PWD` method
+⍝ Test the PWD method
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

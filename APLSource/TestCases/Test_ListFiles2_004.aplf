@@ -1,5 +1,5 @@
  R←Test_ListFiles2_004(stopFlag batchFlag);⎕TRAP;list;list2;list3
-⍝ Test the `ListFiles2` method on `.\`
+⍝ Test the ListFiles2 method on .\
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

@@ -1,5 +1,5 @@
  R←Test_Misc_024(stopFlag batchFlag);⎕TRAP;appdata;buff;younger;older;sameAsOlder;tsYounger;tsOlder;tsSameAsOlder
-⍝ Test the `DateToReal` and `GetModifiedDate` methods
+⍝ Test the DateToReal and GetModifiedDate methods
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

@@ -1,5 +1,5 @@
  R←Test_ListFiles2_002(stopFlag batchFlag);⎕TRAP;list;path
-⍝ Test the `ListFiles2` method on a directory we have no read access to
+⍝ Test the ListFiles2 method on a directory we have no read access to
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

@@ -1,5 +1,5 @@
  R←Test_RmDir_005(stopFlag batchFlag);en;list;more;parms;qdmx;rc;⎕TRAP
-⍝ Test the `RmDir` method with an invalid left argument.
+⍝ Test the RmDir method with an invalid left argument.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

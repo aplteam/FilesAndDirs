@@ -1,5 +1,5 @@
  R←Test_RmDir_003(stopFlag batchFlag);⎕TRAP;list;parms;rc;more;en
-⍝ Test the `RmDir` method on an ordinary file.
+⍝ Test the RmDir method on an ordinary file.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

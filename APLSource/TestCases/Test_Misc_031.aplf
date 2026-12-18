@@ -1,5 +1,5 @@
  R←Test_Misc_031(stopFlag batchFlag);⎕TRAP;tempDir;filename;tno;qdmx
-⍝ Test the `ExecNfunction` operator on ⎕NCOPY when the file to be copied is tied
+⍝ Test the ExecNfunction operator on ⎕NCOPY when the file to be copied is tied
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

@@ -1,5 +1,5 @@
  R←Test_Dir_031(stopFlag batchFlag);⎕TRAP;list
-⍝ Test the `Dir` method recursively with a single wildcard at the end.
+⍝ Test the Dir method recursively with a single wildcard at the end.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

@@ -1,5 +1,5 @@
  R←Test_Misc_019(stopFlag batchFlag);⎕TRAP;tempPath;rc;list;opened
-⍝ Test `NNAMES` and `NCREATE`
+⍝ Test NNAMES and NCREATE
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

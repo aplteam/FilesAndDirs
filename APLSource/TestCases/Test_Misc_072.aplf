@@ -1,5 +1,5 @@
  R←Test_Misc_072(stopFlag batchFlag);⎕TRAP;list;bool
-⍝ Exercise `Public`
+⍝ Exercise Public
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

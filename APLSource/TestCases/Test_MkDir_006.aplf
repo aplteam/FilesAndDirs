@@ -1,5 +1,5 @@
  R←Test_MkDir_006(stopFlag batchFlag);⎕TRAP;target1;target2;temp;target
-⍝ Test the `MkDir` method with multiple foler names
+⍝ Test the MkDir method with multiple foler names
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

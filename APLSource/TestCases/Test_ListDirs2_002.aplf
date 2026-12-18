@@ -1,5 +1,5 @@
  R←Test_ListDirs2_002(stopFlag batchFlag);⎕TRAP;list;path;list2;parms
-⍝ Test the `ListDirs2` method on a folder that has read restrictions somewhere down the line.
+⍝ Test the ListDirs2 method on a folder that has read restrictions somewhere down the line.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

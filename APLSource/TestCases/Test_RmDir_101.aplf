@@ -1,5 +1,5 @@
  R←Test_RmDir_101(stopFlag batchFlag);⎕TRAP;tempFolder;res
-⍝ Test the `RmDirByForce` method on a folder that does not exist
+⍝ Test the RmDirByForce method on a folder that does not exist
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

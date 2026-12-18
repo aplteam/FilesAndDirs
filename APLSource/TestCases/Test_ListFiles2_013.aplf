@@ -1,5 +1,5 @@
  R←Test_ListFiles2_013(stopFlag batchFlag);⎕TRAP;list;list2
-⍝ Test the `ListFiles2` method with depth←1; the left argument is passed as key-value pairs.
+⍝ Test the ListFiles2 method with depth←1; the left argument is passed as key-value pairs.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

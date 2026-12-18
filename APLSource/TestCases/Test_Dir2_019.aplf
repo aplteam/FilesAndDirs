@@ -1,5 +1,5 @@
  R←Test_Dir2_019(stopFlag batchFlag);⎕TRAP;list
-⍝ Test the `Dir2` method with a pattern that also matches a link with `('follow' 1)` (the default).
+⍝ Test the Dir2 method with a pattern that also matches a link with ('follow' 1) (the default).
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

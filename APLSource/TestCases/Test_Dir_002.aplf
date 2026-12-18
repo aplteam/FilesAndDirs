@@ -1,5 +1,5 @@
  R←Test_Dir_002(stopFlag batchFlag);⎕TRAP;list
-⍝ Test the `Dir` method in the most simple way: just contents of a directory
+⍝ Test the Dir method in the most simple way: just contents of a directory
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

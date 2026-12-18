@@ -1,5 +1,5 @@
  R←Test_ListDirs2_004(stopFlag batchFlag);⎕TRAP;list;parms;noOf;list2
-⍝ Test the `ListDirs2` method with a wilcard search pattern
+⍝ Test the ListDirs2 method with a wilcard search pattern
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

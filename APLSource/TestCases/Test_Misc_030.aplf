@@ -1,5 +1,5 @@
  R←Test_Misc_030(stopFlag batchFlag);⎕TRAP;tempDir
-⍝ Test the `ExecNfunction` operator on both ⎕NCOPY and ⎕NMOVE
+⍝ Test the ExecNfunction operator on both ⎕NCOPY and ⎕NMOVE
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

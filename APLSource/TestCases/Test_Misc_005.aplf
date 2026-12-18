@@ -1,5 +1,5 @@
  R←Test_Misc_005(stopFlag batchFlag);⎕TRAP
-⍝ Test the `IsSymbolicLink` method
+⍝ Test the IsSymbolicLink method
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

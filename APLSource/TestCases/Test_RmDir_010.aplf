@@ -1,5 +1,5 @@
  R←Test_RmDir_010(stopFlag batchFlag);⎕TRAP;rc;en;more;qdmx
-⍝ Test the `RmDir` method on "\.." (not allowed)
+⍝ Test the RmDir method on "\.." (not allowed)
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

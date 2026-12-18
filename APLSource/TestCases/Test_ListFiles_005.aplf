@@ -1,5 +1,5 @@
  R←Test_ListFiles_005(stopFlag batchFlag);⎕TRAP;result;qdmx
-⍝ Test the `ListFiles` method with wildcards
+⍝ Test the ListFiles method with wildcards
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

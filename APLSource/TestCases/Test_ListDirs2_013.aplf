@@ -1,5 +1,5 @@
  R←Test_ListDirs2_013(stopFlag batchFlag);⎕TRAP;list;list2
-⍝ Test the `ListDirs2` method on a folder with "depth" specified but passed left argument as key-values pairs.
+⍝ Test the ListDirs2 method on a folder with "depth" specified but passed left argument as key-values pairs.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

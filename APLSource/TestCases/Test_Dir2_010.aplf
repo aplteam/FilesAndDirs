@@ -1,5 +1,5 @@
  R←Test_Dir2_010(stopFlag batchFlag);⎕TRAP;list;parms;buff
-⍝ Test the `Dir2` method with plenty of attributes in a non-standard sequence and follow←1.
+⍝ Test the Dir2 method with plenty of attributes in a non-standard sequence and follow←1.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 

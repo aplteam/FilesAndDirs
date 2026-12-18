@@ -1,5 +1,5 @@
  R←Test_RmDir_008(stopFlag batchFlag);⎕TRAP;list;parms;rc;more;en;target;temp;target1;target2
-⍝ Test the `RmDir` method on mutiple folders
+⍝ Test the RmDir method on mutiple folders
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
