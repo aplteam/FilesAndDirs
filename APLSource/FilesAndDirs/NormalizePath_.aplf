@@ -4,7 +4,7 @@
      (expandFlag isWin)←flags
      sep←isWin⌽'\/'
      hasTrailingSep←(¯1↑path)∊sep
-     :If 1<≡path
+     :If 1<|≡path
          path←(⊂expandFlag isWin)NormalizePath_¨path
      :Else
          :If isWin
@@ -16,7 +16,7 @@
                  path←'\$[_a-zA-Z][_0-9a-zA-Z]*'⎕R{0=≢r←2 ⎕NQ #'GetEnvironment'(1↓⍵.Match):⍵.Match ⋄ r}⊢path
              :EndIf
          :EndIf
-         UNCflag←(⊂2⍴path)∊'\\' '//'
+         UNCflag←(⊂2↑path)∊'\\' '//'
          :If expandFlag
              path←⊃,/1 ⎕NPARTS path
              :If ~isWin

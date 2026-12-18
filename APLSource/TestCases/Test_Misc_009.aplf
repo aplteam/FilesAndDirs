@@ -4,6 +4,7 @@
  R←T._Failed
 
  →T.PassesIf'a'≡##.FilesAndDirs.NormalizePath'a'
+ →T.PassesIf'a' 'bc'≡##.FilesAndDirs.NormalizePath'a' 'bc'          ⍝ Mixed depth: a scalar next to a vector
 
  :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
      →T.PassesIf 0=≢##.FilesAndDirs.NormalizePath''

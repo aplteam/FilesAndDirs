@@ -8,6 +8,7 @@
      →T.PassesIf'C:\a\b\d'≡'expand'##.FilesAndDirs.NormalizePath'C:\a\b\.\c\..\d'
      →T.PassesIf'C:\x'≡'expand'##.FilesAndDirs.NormalizePath'C:\a\b\..\..\..\x'
      →T.PassesIf'C:\'≡'expand'##.FilesAndDirs.NormalizePath'C:\..'
+     →T.PassesIf'\'≡##.FilesAndDirs.NormalizePath'/'                              ⍝ A single separator is not a UNC path
      →T.PassesIf'a\..\b'≡##.FilesAndDirs.NormalizePath'a/../b'                     ⍝ Without "expand" nothing is folded
  :Else
      →T.PassesIf'/app/ServerData/x/'≡'expand'##.FilesAndDirs.NormalizePath'/app/Server/../ServerData/x/'
@@ -15,6 +16,7 @@
      →T.PassesIf'/x'≡'expand'##.FilesAndDirs.NormalizePath'/a/b/../../../x'
      →T.PassesIf(,'/')≡'expand'##.FilesAndDirs.NormalizePath'/..'
      →T.PassesIf'/a'≡'expand'##.FilesAndDirs.NormalizePath'/a/b/..'
+     →T.PassesIf'/'≡##.FilesAndDirs.NormalizePath'/'                               ⍝ The root, not a UNC path
      →T.PassesIf'a/../b'≡##.FilesAndDirs.NormalizePath'a/../b'                       ⍝ Without "expand" nothing is folded
  :EndIf
 
