@@ -3,6 +3,8 @@
 ⍝ The directory will be created.
 ⍝ `prefixString`, when empty, defaults to `⎕AN`. The name of the directory will
 ⍝ match `prefixString` followed by an `_` and a randomly generated number.\\
+⍝ `prefixString` may contain `/`: `GetTempSubDir 'Foo/Goo/Zoo'` creates `Foo/Goo` in the temp directory if needed,
+⍝ and in it a directory whose name starts with `Zoo_`.
  'The right argument must not carry a * or a \'⎕SIGNAL 11/⍨∨/prefixString∊'\*'
  :If 0=≢prefixString
      prefixString←⎕AN
@@ -17,7 +19,7 @@
          2 ⎕MKDIR dirname~'"'
          flag←success←1
      :Else
-         ⎕DL 0.01+0.01×0=5|5
+         ⎕DL 0.01+0.01×0=5|i
      :EndTrap
  :Until flag∨30<i←i+1
  dirname←NormalizePath dirname

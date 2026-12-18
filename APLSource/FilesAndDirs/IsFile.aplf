@@ -1,8 +1,8 @@
  r←IsFile y
-⍝ Returns 1 if `filename` is a regular file and a 0 otherwise, even if `y` does exist as a directory.\\
+⍝ Returns 1 if `y` is a regular file and a 0 otherwise, even if `y` does exist as a directory.\\
 ⍝ `y` must be either a text vector or a (negative!) tie number of a native file.
 ⍝ If it is a number but not a tie number then an error is signalled.
- :If 2=≡y
+ :If 1<|≡y
      r←IsFile¨y
  :Else
      :If 0=1↑0⍴y

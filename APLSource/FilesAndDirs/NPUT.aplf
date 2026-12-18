@@ -1,6 +1,6 @@
  {r}←data NPUT y;filename;flags;data;counter;success;qdmx
 ⍝ The purpose of this function is to cover `⎕NPUT` and make sure that the filename is normalized.\\
-⍝ In addition the function tries to overcome FILE ACCESS ERRROs twice. They are pretty common these days with
+⍝ In addition the function tries up to three more times when it gets a FILE ACCESS ERROR. They are pretty common these days with
 ⍝ tools like DropBox etc.\\
 ⍝ The left as well as the right argument must be the same as for a call to the native `⎕NPUT`.
  :If (≡y)∊0 1

@@ -9,7 +9,7 @@ r←{x}ListFiles path;buff;recursiveFlag;part1;part2;recursive;depth
 ⍝ that contain a `*` or a `?` as part of any name, be it directory or filename; under Linux and Mac OS
 ⍝ these are legal characters for filenames and directory names.\\
 ⍝ Returns a vector of text vectors in case anything was found and `''` otherwise.\\
-⍝ ATTENTION: this function is now deprecated,use ListFiles2 instead, but be aware of the differences!
+⍝ ATTENTION: this function is now deprecated, use ListFiles2 instead, but be aware of the differences!
  x←{0<⎕NC ⍵:⍎⍵ ⋄ ''⍬}'x'
  x←⊂∘,⍣((⊃' '=1↑0⍴↑x)∧1=≡x)⊣x
  (recursive depth)←2↑x,(≢x)↓0 ⍬

@@ -1,0 +1,14 @@
+ R←Test_Misc_087(stopFlag batchFlag);⎕TRAP
+⍝ EnforceSlash and EnforceBackslash work on a single path and on a vector of paths.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ →T.PassesIf'a/b'≡##.FilesAndDirs.EnforceSlash'a\b'
+ →T.PassesIf'a\b'≡##.FilesAndDirs.EnforceBackslash'a/b'
+ →T.PassesIf'a/b' 'c/d'≡##.FilesAndDirs.EnforceSlash'a\b' 'c\d'
+ →T.PassesIf'a\b' 'c\d'≡##.FilesAndDirs.EnforceBackslash'a/b' 'c/d'
+ →T.PassesIf'x' '/'≡##.FilesAndDirs.EnforceSlash'x' '\'          ⍝ Scalars next to vectors
+ →T.PassesIf''≡##.FilesAndDirs.EnforceSlash''
+
+ R←T._OK
+⍝Done

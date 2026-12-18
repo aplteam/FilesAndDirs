@@ -1,9 +1,14 @@
- R←Test_Misc_051(stopFlag batchFlag);⎕TRAP
-⍝ Exercise the GetLastError function
+ R←Test_Misc_051(stopFlag batchFlag);⎕TRAP;r
+⍝ GetLastError returns a number on Windows and an empty vector elsewhere.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- →T.PassesIf 0=1↑0⍴≡##.FilesAndDirs.GetLastError
+ r←##.FilesAndDirs.GetLastError
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     →T.PassesIf(⍬≡⍴r)∧0=1↑0⍴r
+ :Else
+     →T.PassesIf ⍬≡r
+ :EndIf
 
  R←T._OK
 ⍝Done

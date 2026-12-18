@@ -23,6 +23,6 @@
      :EndTrap
      no+←10
  :Until (fno≠0)∨no>start+30×10  ⍝ max 30 tries
- 'Unable to create temporay file'⎕SIGNAL 11/⍨fno=0
+ 'Unable to create temporary file'⎕SIGNAL 11/⍨fno=0
  filename←NormalizePath filename
 ⍝Done

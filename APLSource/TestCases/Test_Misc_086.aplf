@@ -1,0 +1,19 @@
+ R←Test_Misc_086(stopFlag batchFlag);⎕TRAP;old;qdmx
+⍝ Cd signals 22 for a directory that does not exist and leaves the current directory unchanged.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ old←##.FilesAndDirs.PWD
+ :Trap 22
+     {}##.FilesAndDirs.Cd old,'/does-not-exist-',⍕⎕TS
+     →T.FailsIf 1
+ :Else
+     qdmx←⎕DMX
+     →T.PassesIf∨/'Could not change the current directory to'⍷qdmx.EM
+ :EndTrap
+ →T.PassesIf old≡##.FilesAndDirs.PWD
+ →T.PassesIf old≡##.FilesAndDirs.Cd''
+ →T.PassesIf old≡##.FilesAndDirs.PWD
+
+ R←T._OK
+⍝Done

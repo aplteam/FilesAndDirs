@@ -1,0 +1,17 @@
+ R←Test_DeleteFile_006(stopFlag batchFlag);⎕TRAP;tempDir
+⍝ DeleteFile leaves a directory alone and returns 0 for it, while it deletes a file next to it.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ tempDir←##.FilesAndDirs.GetTempSubDir⊃⎕SI
+ ##.FilesAndDirs.MkDir tempDir,'/empty'
+ (⊂'x')⎕NPUT tempDir,'/f.txt'
+ →T.GoToTidyUp 0 1≢##.FilesAndDirs.DeleteFile(tempDir,'/empty')(tempDir,'/f.txt')
+ →T.GoToTidyUp~##.FilesAndDirs.IsDir tempDir,'/empty'
+ →T.GoToTidyUp ⎕NEXISTS tempDir,'/f.txt'
+
+ R←T._OK
+
+∆TidyUp:
+ {}##.FilesAndDirs.RmDir tempDir
+⍝Done

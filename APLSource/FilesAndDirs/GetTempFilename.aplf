@@ -14,14 +14,10 @@
  path←NormalizePath path
  path,←((0≠≢path)∧CurrentSep≠¯1↑path)/CurrentSep
  :If 0=≢path
-     :Trap 0
-         path←GetTempPath
-     :Else
-         11 ⎕SIGNAL⍨'Cannot get a temp path; rc=',⍕⎕EN
-     :EndTrap
+     path←GetTempPath
  :EndIf
  :If 0=rc←'Create!'CheckPath path
-     11 ⎕SIGNAL⍨'Error during "Create <',path,'>"; rc=',⍕GetLastError
+     ('Could not create "',path,'"')⎕SIGNAL 11
  :Else
      start←no←⍎ProduceRandomName
      :Repeat
@@ -34,7 +30,7 @@
          :EndTrap
          no+←10
      :Until (fno≠0)∨no>start+30×10  ⍝ max 30 tries
-     'Unable to create temporay file'⎕SIGNAL 11/⍨fno=0
+     'Unable to create temporary file'⎕SIGNAL 11/⍨fno=0
  :EndIf
  filename←NormalizePath filename
 ⍝Done
