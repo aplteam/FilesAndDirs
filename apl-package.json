@@ -20,5 +20,5 @@
   source: "APLSource/FilesAndDirs",
   tags: "files,directories,copy,move,read,write,get,put",
   userCommandScript: "",
-  version: "7.2.0-beta-1+208",
+  version: "7.2.0-beta-2+209",
 }
