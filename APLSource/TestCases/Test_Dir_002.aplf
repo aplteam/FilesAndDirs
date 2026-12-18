@@ -6,9 +6,9 @@
  list←##.FilesAndDirs.Dir ∆Home,'/'
 
  :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
-     →T.PassesIf(∆Home∘,¨'\First' '\Second')≡1⊃list
+     →T.PassesIf(∆Home∘,¨'\First' '\Second')∆LazyMatch 1⊃list
  :Else
-     →T.PassesIf(∆Home∘,¨'/First' '/Second')≡1⊃list
+     →T.PassesIf(∆Home∘,¨'/First' '/Second')∆LazyMatch 1⊃list    ⍝ Without recursion Dir returns the order of the file system
  :EndIf
 
  R←T._OK

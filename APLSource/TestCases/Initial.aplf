@@ -2,7 +2,8 @@
  ⎕IO←1 ⋄ ⎕ML←1
  was←FilesAndDirs.Cd ##.CiderConfig.HOME
  ⎕←'*** Attention, current dir is now ',FilesAndDirs.PWD,' (was ',was,')'
+ ∆Home←GetHomeDir                     ⍝ Before Cleanup, so that leftovers of a crashed run are removed
  Cleanup
- ∆Home←GetHomeDir
+ ∆Home←GetHomeDir                     ⍝ Cleanup expunges it
  {}∆CreateDirsAndFiles ∆Home
 ⍝Done

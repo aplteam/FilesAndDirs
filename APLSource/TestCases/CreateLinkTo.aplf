@@ -1,15 +1,17 @@
- {r}←source CreateLinkTo link;cmd
+ {r}←sources CreateLinkTo links;cmd
+⍝ Creates symbolic links: each item of `links` points to the corresponding item of `sources`.
+⍝ Both may be a single path or a vector of paths.
+⍝ On Windows MKLINK requires admin rights. All links are therefore created by a single elevated
+⍝ command, so the user sees just one UAC dialog however many links are created.
  r←⍬
+ sources←{1=|≡⍵:,⊂⍵ ⋄ ⍵}sources
+ links←{1=|≡⍵:,⊂⍵ ⋄ ⍵}links
+ 'Number of sources and links differ'Assert(≢sources)=≢links
  :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
-     :If ##.FilesAndDirs.IsDir source
-         cmd←'"cmd.exe" /C MKLINK /D "',link,'" "',source,'"'
-     :Else
-         cmd←'"cmd.exe" /C MKLINK "',link,'" "',source,'"'
-     :EndIf
-     1 OS.WinExecute cmd
+     cmd←⊃{⍺,' & ',⍵}/sources{'MKLINK ',((##.FilesAndDirs.IsDir ⍺)/'/D '),'"',⍵,'" "',⍺,'"'}¨links
+     1 OS.WinExecute'"cmd.exe" /C ',cmd
  :Else
-     cmd←'ln -s "',source,'" "',link,'"'
-     ⎕SH cmd
+     {}sources{⎕SH'ln -s "',⍺,'" "',⍵,'"'}¨links
  :EndIf
- 'Link does not exist?!'Assert 1=CheckForExistence link
- ⍝Done
+ 'Link does not exist?!'Assert∧/CheckForExistence¨links
+⍝Done

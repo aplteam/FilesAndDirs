@@ -1,4 +1,4 @@
- {r}←{noLinks}∆CreateDirsAndFiles parent;link;source;cmd
+ {r}←{noLinks}∆CreateDirsAndFiles parent;links;sources;linkDir
  r←⍬
  noLinks←{0<⎕NC ⍵:⍎⍵ ⋄ 0}'noLinks'
  'Create!'##.FilesAndDirs.CheckPath parent
@@ -21,13 +21,15 @@
  (⊂'second_sub_a_deep_test1' '')⎕NPUT parent,'/Second/Sub_a/deep/file_deep1'
  ⎕MKDIR parent,'/Second/Sub_a/deep/empty'
  :If 0=noLinks
-⍝ Create a link to a file
-     link←##.FilesAndDirs.NormalizePath parent,'/Second/also_file_third'
-     source←##.FilesAndDirs.NormalizePath parent,'/Second/Sub_a/file_third'
-     source CreateLinkTo link               ⍝ Requires admin rights!
-⍝ Create a link to a directory
-     link←##.FilesAndDirs.NormalizePath parent,'/Second/Sub_a/deep/Also_First'
-     source←##.FilesAndDirs.NormalizePath parent,'/First'
-     source CreateLinkTo link               ⍝ Requires admin rights!
+⍝ A link to a file, a link to a directory, and in a folder of its own (so that it does not show up in
+⍝ listings of `parent`) a link for Test_DeleteFile_003 to delete.
+⍝ All are created in one go because on Windows each call of MKLINK needs admin rights, so a UAC dialog.
+     linkDir←parent,'_Links'
+     {}##.FilesAndDirs.RmDir linkDir        ⍝ Leftovers from an earlier run
+     ⎕MKDIR linkDir
+     ⎕MKDIR linkDir,'/source'
+     sources←##.FilesAndDirs.NormalizePath(parent,'/Second/Sub_a/file_third')(parent,'/First')(linkDir,'/source')
+     links←##.FilesAndDirs.NormalizePath(parent,'/Second/also_file_third')(parent,'/Second/Sub_a/deep/Also_First')(linkDir,'/link')
+     sources CreateLinkTo links             ⍝ Requires admin rights on Windows
  :EndIf
 ⍝Done
