@@ -1,0 +1,18 @@
+ R←Test_ListDirs2_015(stopFlag batchFlag);⎕TRAP;tempDir;list;expected;Strip
+⍝ ListDirs2 sorts its result case-insensitively, and leaves it unsorted with sort←0.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ tempDir←∆CreateMixedCaseFolder⊃⎕SI
+ Strip←(1+≢tempDir)∘{⍺↓##.FilesAndDirs.EnforceSlash ⍵}¨
+ expected←,¨'a' 'B' 'c'
+ list←Strip ##.FilesAndDirs.ListDirs2 tempDir
+ →T.GoToTidyUp expected≢list
+ list←Strip ('sort' 0)##.FilesAndDirs.ListDirs2 tempDir
+ →T.GoToTidyUp~expected APLTreeUtils2.LazyMatch list                ⍝ Unsorted: same names, any order
+
+ R←T._OK
+
+∆TidyUp:
+ {}##.FilesAndDirs.RmDir tempDir
+⍝Done

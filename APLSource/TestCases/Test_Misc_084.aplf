@@ -1,0 +1,17 @@
+ R←Test_Misc_084(stopFlag batchFlag);⎕TRAP;paths;expected;G
+⍝ GradePaths orders paths segment by segment and case-insensitively, independent of the input order.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ expected←'a' 'a/x' 'a-b' 'apfel' 'b' 'File' 'file' 'file-a' 'file_a' 'z' 'Äpfel'
+ G←{⎕IO+##.FilesAndDirs.GradePaths ⍵}                         ⍝ GradePaths runs under the package's ⎕IO←0
+ paths←expected[4 11 1 8 6 2 10 5 3 9 7]
+ →T.PassesIf expected≡paths[G paths]
+ →T.PassesIf expected≡(⌽paths)[G⌽paths]                        ⍝ Same result whatever the input order
+ →T.PassesIf(,⊂'a\x')≡{⍵[G ⍵]},⊂'a\x'                          ⍝ Backslash works as a separator too
+ →T.PassesIf'a' 'a\x' 'a-b'≡{⍵[G ⍵]}'a-b' 'a\x' 'a'
+ →T.PassesIf ⍬≡G 0⍴⊂''
+ →T.PassesIf(,1)≡G,⊂'a'
+
+ R←T._OK
+⍝Done

@@ -3,7 +3,7 @@
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- :Trap 6
+ :Trap 22
      {}##.FilesAndDirs.Dir2'This_should_not_exist_really'
      →T.FailsIf 1
  :Else

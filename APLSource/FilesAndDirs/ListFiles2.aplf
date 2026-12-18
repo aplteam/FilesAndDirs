@@ -1,9 +1,16 @@
  r←{parms_}ListFiles2 path;buff;part1;part2;parms;options
 ⍝ Lists all files (but nothing else) in `path`.\\
 ⍝ `path` must of course be a directory.
-⍝ You can pass a namespace with parameters `recurse` (default: 0) and `depth` (default: ¯1) set;
+⍝ You can pass a namespace with parameters `recurse` (default: 0), `depth` (default: ¯1) and `sort`
+⍝ (default: 1; 0 keeps the order in which the operating system delivers the names) set;
 ⍝ any other name signals "Invalid parameter".
-⍝ See the `⎕NINFO` documentation for details on these parameters.\\
+⍝ `recurse` is 0 (default) for just the contents of `path`, 1 for everything below `path`, and 2 for the same but
+⍝ skipping any directory that cannot be read; with 1 such a directory signals a FILE ACCESS ERROR (19).\\
+⍝ `depth` limits how far `recurse` goes down: 0 lists just the contents of `path`, 1 adds the contents of its
+⍝ sub-directories, and so on; ¯1 (default) means all levels. `depth` is ignored when `recurse` is 0.\\
+⍝ An empty `path` stands for the current directory.\\
+⍝ By default the result is sorted the same way on all platforms: case-insensitively, folder by folder
+⍝ (the contents of a folder follow the folder directly), with `File` before `file`.\\
 ⍝ Alternatively you can specify these as key-values pairs like this:
 ⍝ ```
 ⍝ ('recurse' 1) FilesAndDirs.ListFiles2 path
@@ -15,16 +22,20 @@
  'parms'⎕NS''
  parms.recurse←0
  parms.depth←¯1
+ parms.sort←1
  :If 0<⎕NC'parms_'
      parms SetParms parms_
  :EndIf
- :If ∧/~'?*'∊1⊃⎕NPARTS path
+ path←NormalizePath,path
+ :If 0=≢path
+     path←PWD
+ :EndIf
+ :If ~∨/'?*'∊⊃,/1↓⎕NPARTS path                  ⍝ No wildcard in the name or the extension
      path←AddTrailingSep path
  :EndIf
- path←NormalizePath path
  (part1 part2)←APLTreeUtils2.SplitPath path
  'Wildcard characters are allowed only in the last part of a path'⎕SIGNAL 11/⍨∨/'?*'∊part1
- 'Right argument is not a directory'⎕SIGNAL 11/⍨0=IsDir part1
+ 'Right argument is not a directory'⎕SIGNAL 11/⍨0=IsDir{0=≢⍵:'.' ⋄ ⍵}part1      ⍝ Just a pattern like `*.txt`: the current directory
  path↓⍨←-CurrentSep=¯1↑path
  :If ~∨/'?*'∊path
      path,←CurrentSep,'*'
@@ -41,4 +52,7 @@
  r←''
  :If 0<≢buff←(2=1⊃buff)/0⊃buff
      r←NormalizePath buff
+     :If parms.sort
+         r←r[GradePaths r]
+     :EndIf
  :EndIf

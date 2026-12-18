@@ -1,0 +1,6 @@
+ r←∆CreateMixedCaseFolder add
+⍝ Creates a temp folder with names whose order differs between file systems; no two names differ only in case,
+⍝ so it works on case-insensitive file systems as well. Returns the folder.
+ r←##.FilesAndDirs.GetTempSubDir add
+ {}##.FilesAndDirs.MkDir¨(⊂r,'/'),¨'a' 'B' 'c'
+ {}r∘{(⊂'')⎕NPUT ⍺,'/',⍵}¨'b.txt' 'A1.txt' 'a2.txt' 'a-b.txt' 'a_b.txt' 'a.txt' 'a/x.txt'

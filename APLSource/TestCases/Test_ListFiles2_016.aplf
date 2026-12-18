@@ -1,0 +1,18 @@
+ R←Test_ListFiles2_016(stopFlag batchFlag);⎕TRAP;tempDir;old
+⍝ ListFiles2 uses the current directory when the path is empty or just a pattern like *.txt.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ tempDir←∆CreateMixedCaseFolder⊃⎕SI
+ old←##.FilesAndDirs.Cd tempDir
+ →T.GoToTidyUp(##.FilesAndDirs.ListFiles2 tempDir)≢##.FilesAndDirs.ListFiles2''
+ →T.GoToTidyUp 6≠≢##.FilesAndDirs.ListFiles2''
+ →T.GoToTidyUp'a-b.txt' 'a.txt' 'A1.txt' 'a2.txt' 'a_b.txt' 'b.txt'≢##.FilesAndDirs.ListFiles2'*.txt'   ⍝ Relative in, relative out
+ →T.GoToTidyUp(,⊂'a.txt')≢##.FilesAndDirs.ListFiles2'a.*'
+
+ R←T._OK
+
+∆TidyUp:
+ {}##.FilesAndDirs.Cd old
+ {}##.FilesAndDirs.RmDir tempDir
+⍝Done
