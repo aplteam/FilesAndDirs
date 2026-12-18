@@ -1,23 +1,36 @@
- R←Test_RmDir_010(stopFlag batchFlag);⎕TRAP;rc;en;more;qdmx
-⍝ Test the RmDir method on "\.." (not allowed)
+ R←Test_RmDir_010(stopFlag batchFlag);⎕TRAP;root;parent;tempDir;old
+⍝ RmDir refuses a root directory and the current directory, also when the path only leads there.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- :Trap 0
-     →T.GoToTidyUp 0≠##.FilesAndDirs.RmDir'\..'
-     →T.FailsIf 1
- :Else
-     qdmx←⎕DMX
-     →T.PassesIf'"path" must not be /..'≡qdmx.EM
- :EndTrap
+ root←'"path" must not be a root directory'
+ parent←'"path" must not be the current directory or one of its parents'
+ ⍝ Root cases are checked on AssertRemovable, which deletes nothing; RmDir and RmDirByForce call it first
+ →T.PassesIf root≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf'/..'
+ →T.PassesIf root≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf'\..'
+ →T.PassesIf root≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf'/'
+ →T.PassesIf root≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf ##.FilesAndDirs.GetTempPath,∊20⍴⊂'../'
+ →T.PassesIf parent≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf'.'
+ →T.PassesIf parent≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf ##.FilesAndDirs.PWD
+ →T.PassesIf(⊂'##.FilesAndDirs.AssertRemovable'∆RefusalOf ##.FilesAndDirs.PWD,'/..')∊parent root   ⍝ The parent may be the root
+ →T.PassesIf''≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf ##.FilesAndDirs.GetTempPath,'does-not-matter'
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     →T.PassesIf root≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf 3↑##.FilesAndDirs.PWD    ⍝ The drive, like C:\
+     →T.PassesIf root≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf'\\server\share'
+     →T.PassesIf''≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf'\\server\share\folder'
+     →T.PassesIf parent≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf ⎕C ##.FilesAndDirs.PWD   ⍝ Case does not matter
+ :EndIf
 
-  :Trap 0
-     →T.GoToTidyUp 0≠##.FilesAndDirs.RmDir'/..'
-     →T.FailsIf 1
- :Else
-     qdmx←⎕DMX
-     →T.PassesIf'"path" must not be /..'≡qdmx.EM
- :EndTrap
+ ⍝ The function itself refuses to remove a parent of the current directory
+ tempDir←##.FilesAndDirs.GetTempSubDir⊃⎕SI
+ ##.FilesAndDirs.MkDir tempDir,'/sub'
+ old←##.FilesAndDirs.Cd tempDir,'/sub'
+ →T.GoToTidyUp parent≢'##.FilesAndDirs.RmDir'∆RefusalOf tempDir
+ →T.GoToTidyUp~##.FilesAndDirs.IsDir tempDir,'/sub'
 
  R←T._OK
+
+∆TidyUp:
+ {}##.FilesAndDirs.Cd old
+ {}##.FilesAndDirs.RmDir tempDir
 ⍝Done

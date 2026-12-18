@@ -5,7 +5,7 @@
 
  (rc en more)←##.FilesAndDirs.RmDir ∆Home,'\Second\Sub_b\file_aa'
  →T.PassesIf 1=rc
- →T.PassesIf 6=en
+ →T.PassesIf 22=en
  →T.PassesIf'Not a directory'≡more
 
  R←T._OK

@@ -1,0 +1,20 @@
+ AssertRemovable path;p;cwd;sep;isRoot
+⍝ Signals an error when removing `path` would remove a root directory, or the current directory.\\
+⍝ `path` is made absolute first, so `/tmp/..`, `.` and a parent of the current directory are caught as well.\\
+⍝ Root means `/` on Linux and Mac OS, and a drive (`C:\`) or a UNC share (`\\server\share`) on Windows.
+ sep←CurrentSep
+ p←'expand'NormalizePath path
+ p↓⍨←-(1<≢p)∧sep=¯1↑p
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     :If '\\'≡2↑p
+         isRoot←1≥+/sep=2↓p
+     :Else
+         isRoot←2≥≢p
+     :EndIf
+     (p cwd)←⎕C p PWD                   ⍝ Windows file names are not case sensitive
+ :Else
+     isRoot←p≡,sep
+     cwd←PWD
+ :EndIf
+ '"path" must not be a root directory'⎕SIGNAL 11/⍨isRoot
+ '"path" must not be the current directory or one of its parents'⎕SIGNAL 11/⍨(p,sep)≡(≢p,sep)↑cwd,sep

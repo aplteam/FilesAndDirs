@@ -1,0 +1,9 @@
+ r←fnName ∆RefusalOf path;fn
+⍝ Calls the function named `fnName` on `path` and returns the message of the DOMAIN ERROR it signals, or '' when it signals none.
+ r←''
+ fn←⍎fnName
+ :Trap 11
+     fn path                 ⍝ No assignment: the function may return no result
+ :Else
+     r←⎕DMX.EM
+ :EndTrap

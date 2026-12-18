@@ -1,4 +1,4 @@
- {(rc en more)}←{mustBeEmpty}RmDir path;list;bool;flags;flag;counter;qdmx
+ {(rc en more)}←{mustBeEmpty}RmDir path;flags;flag;counter;qdmx
 ⍝ Tries to remove `path`.\\
 ⍝ The method attempts to remove `path` and, by default, **all its contents**.\\
 ⍝ If for some reason you want to make sure that `path` is only removed when empty you can
@@ -12,15 +12,17 @@
 ⍝ 1. `more`: empty text vector in case `rc` is 0 and possible additional information otherwise.\\
 ⍝ Notes:
 ⍝ * If `path` does not exist `(0 0 'Directory does not exist')` is returned
-⍝ * If `path` exists but is not a directory `(1 6 'Not a directory')` is returned
+⍝ * If `path` exists but is not a directory `(1 22 'Not a directory')` is returned
 ⍝ * Wildcard characters (`*` and `?`) are not allowed as part of `path`
 ⍝   If such characters are specified anyway then an error is signalled.\\
 ⍝   This is true even under Linux and Mac OS despite the fact that these characters are legal in
 ⍝   the names of any files and directories.
-⍝ * If `path` is a nested vector `RmDir` calls itself recurively. The length of `rc` and `en` and `more`
+⍝ * If `path` is a nested vector `RmDir` calls itself recursively. The length of `rc` and `en` and `more`
 ⍝   match `≢path` in this case.
 ⍝ * The underlying system function ⎕NDELETE cannot delete read-only files. That means that you cannot
-⍝   delete a directory that contains a folder .git, for exmaple. See `RmDirByForce` as an alternative
+⍝   delete a directory that contains a folder .git, for example. See `RmDirByForce` as an alternative
+⍝ * A root directory, the current directory and any of its parents are refused with an error, also when
+⍝   `path` only leads there, like `/tmp/..` or `.`
  mustBeEmpty←{0<⎕NC ⍵:⍎⍵ ⋄ 0}'mustBeEmpty'
  'Invalid left argument.'⎕SIGNAL 11/⍨~(⊂mustBeEmpty)∊0 1
  rc←0 ⋄ en←0 ⋄ more←''
@@ -28,7 +30,7 @@
  :If 2=|≡path
      (rc en more)←↓⍉↑mustBeEmpty RmDir¨,path
  :Else
-     '"path" must not be /..'⎕SIGNAL 11/⍨(⊂path)∊'\..' '/..'
+     AssertRemovable path
      path←'expand'NormalizePath path
      :If ⎕NEXISTS path
          :If IsDir path
@@ -52,7 +54,7 @@
          :Else
              more←'Not a directory'
              rc←1
-             en←6
+             en←22
          :EndIf
      :Else
          more←'Directory does not exist'

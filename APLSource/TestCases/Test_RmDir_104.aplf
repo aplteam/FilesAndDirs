@@ -1,0 +1,26 @@
+ R←Test_RmDir_104(stopFlag batchFlag);⎕TRAP;tempDir;rc;msg
+⍝ RmDirByForce returns 1 and the messages of rm when it cannot remove a directory.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     R←T._LinuxOrMacOnly ⋄ →0
+ :EndIf
+ :If (,'0')≡⊃⎕SH'id -u'
+     R←T._NotApplicable ⋄ →0      ⍝ root may delete anything
+ :EndIf
+ tempDir←##.FilesAndDirs.GetTempSubDir⊃⎕SI
+ ##.FilesAndDirs.MkDir tempDir,'/locked/inner'
+ (⊂'x')⎕NPUT tempDir,'/locked/inner/file'
+ {}⎕SH'chmod 555 ',tempDir,'/locked/inner'
+
+ (rc msg)←##.FilesAndDirs.RmDirByForce tempDir,'/locked'
+ →T.GoToTidyUp 1≠rc
+ →T.GoToTidyUp~∨/'Permission denied'⍷msg
+
+ R←T._OK
+
+∆TidyUp:
+ {}⎕SH'chmod -R 755 ',tempDir
+ {}##.FilesAndDirs.RmDirByForce tempDir
+⍝Done
