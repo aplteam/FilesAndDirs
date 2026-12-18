@@ -20,10 +20,12 @@
          :If expandFlag
              path←⊃,/1 ⎕NPARTS path
              :If ~isWin
-                 path_←(~path∊sep)⊆path
-                 path←(0⊃sep),(⊃,/((-2×+/∧\(⌽path_)≡¨⊂'..')↓path_),¨0⊃sep)
-                 :If ~hasTrailingSep
-                     path←¯1↓path
+                 path_←FoldDots(~path∊sep)⊆path
+                 :If 0=≢path_
+                     path←,0⊃sep
+                 :Else
+                     path←⊃,/(⊂0⊃sep),¨path_
+                     path,←hasTrailingSep/0⊃sep
                  :EndIf
              :EndIf
          :EndIf

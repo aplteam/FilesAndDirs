@@ -1,0 +1,14 @@
+ R←Test_Misc_080(stopFlag batchFlag);⎕TRAP
+⍝ FoldDots removes "." and resolves ".." lexically, never climbing above the root.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ 
+ →T.PassesIf(,¨'one' 'ServerData' 'x')≡##.FilesAndDirs.FoldDots'one' 'Server' '..' 'ServerData'(,'x')
+ →T.PassesIf('one' 'two' 'four')≡##.FilesAndDirs.FoldDots'one' 'two'(,'.')'three' '..' 'four'
+ →T.PassesIf(,⊂'xx')≡##.FilesAndDirs.FoldDots'one' 'two' '..' '..' '..' 'xx'
+ →T.PassesIf 0=≢##.FilesAndDirs.FoldDots,⊂'..'
+ →T.PassesIf 0=≢##.FilesAndDirs.FoldDots'one' '..'
+ →T.PassesIf 0=≢##.FilesAndDirs.FoldDots 0⍴⊂''
+
+ R←T._OK
+⍝Done

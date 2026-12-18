@@ -1,0 +1,22 @@
+ R←Test_Misc_081(stopFlag batchFlag);⎕TRAP
+⍝ NormalizePath with expand removes every "." and ".." segment, also in the middle of a path.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ 
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     →T.PassesIf'C:\app\ServerData\x\'≡'expand'##.FilesAndDirs.NormalizePath'C:/app/Server/../ServerData/x/'
+     →T.PassesIf'C:\a\b\d'≡'expand'##.FilesAndDirs.NormalizePath'C:\a\b\.\c\..\d'
+     →T.PassesIf'C:\x'≡'expand'##.FilesAndDirs.NormalizePath'C:\a\b\..\..\..\x'
+     →T.PassesIf'C:\'≡'expand'##.FilesAndDirs.NormalizePath'C:\..'
+     →T.PassesIf'a\..\b'≡##.FilesAndDirs.NormalizePath'a/../b'                     ⍝ Without "expand" nothing is folded
+ :Else
+     →T.PassesIf'/app/ServerData/x/'≡'expand'##.FilesAndDirs.NormalizePath'/app/Server/../ServerData/x/'
+     →T.PassesIf'/a/b/d'≡'expand'##.FilesAndDirs.NormalizePath'/a/b/./c/../d'
+     →T.PassesIf'/x'≡'expand'##.FilesAndDirs.NormalizePath'/a/b/../../../x'
+     →T.PassesIf(,'/')≡'expand'##.FilesAndDirs.NormalizePath'/..'
+     →T.PassesIf'/a'≡'expand'##.FilesAndDirs.NormalizePath'/a/b/..'
+     →T.PassesIf'a/../b'≡##.FilesAndDirs.NormalizePath'a/../b'                       ⍝ Without "expand" nothing is folded
+ :EndIf
+
+ R←T._OK
+⍝Done
