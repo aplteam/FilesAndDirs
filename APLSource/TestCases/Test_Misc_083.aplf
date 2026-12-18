@@ -1,0 +1,15 @@
+ R←Test_Misc_083(stopFlag batchFlag);⎕TRAP
+⍝ IsAbsolutePath tells absolute from relative paths, according to the rules of the current operating system.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ →T.PassesIf~∨/##.FilesAndDirs.IsAbsolutePath¨'' 'foo' './foo' '.\foo' 'sub/foo' '../foo'
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     →T.PassesIf∧/##.FilesAndDirs.IsAbsolutePath¨'C:\foo' 'c:/foo' '\\server\share' '//server/share'
+     →T.PassesIf~##.FilesAndDirs.IsAbsolutePath'C:foo'                ⍝ Relative to the current dir on drive C:
+ :Else
+     →T.PassesIf∧/##.FilesAndDirs.IsAbsolutePath¨'/' '/foo' '/foo/bar/'
+ :EndIf
+
+ R←T._OK
+⍝Done
