@@ -34,7 +34,7 @@
 ⍝ | type      | 0     | Use this to select the information to be returned by `Dir`.<<br>>0 means names. For more information see help on `⎕NINFO`. |
 ⍝ Note that `recursiveCall` is used internally in order to detect whether `Dir` has called itself recursively.\\
 ⍝ ATTENTION:
-⍝ This functon is now depricated, use `Dir2` instead, but beware of the differences!
+⍝ This function is now deprecated, use `Dir2` instead, but beware of the differences!
  r←⍬
  path←NormalizePath path
  parms←⎕NS''
@@ -60,7 +60,7 @@
  :EndIf
  path↓⍨←-(CurrentSep,'*')≡¯2↑path
  :If CurrentSep=¯1↑{⍵↓⍨-'*'=¯1↑⍵}path
-     'Directory does not exist'⎕SIGNAL 6/⍨0=⎕NEXISTS path
+     'Directory does not exist'⎕SIGNAL 22/⍨0=⎕NEXISTS path
      :If 'Win'≢APLTreeUtils2.GetOperatingSystem ⍬
      :OrIf ~{(':'=0⊃⍵)∧CurrentSep=1⊃⍵}¯2↑path
          :Trap 19 22
@@ -105,7 +105,7 @@
          ('Wildcard characters are allowed only after the last "',CurrentSep,'"')⎕SIGNAL 11/⍨∨/'*?'∊folder
          :If 0≠≢buff←⊃⎕NPARTS ¯1↓⊃⎕NPARTS folder
          :AndIf 0=⎕NEXISTS buff
-             'path does not exist'⎕SIGNAL 6
+             'path does not exist'⎕SIGNAL 22
          :EndIf
          pattern←(folder,((~(¯1↑folder)∊'/\')∧0≠≢folder)/'/'),(filename{0=≢⍺,⍵:'' ⋄ ⍺,⍵}extension)
          :Trap (0<parms.recursive)/19 22
@@ -144,7 +144,7 @@
              r←(⊂¨buff),¨r
          :EndIf
      :Else
-         'path does not exist'⎕SIGNAL 6/⍨0=⎕NEXISTS path
+         'path does not exist'⎕SIGNAL 22/⍨0=⎕NEXISTS path
          r←(0 1,parms.type~0 1)⎕NINFO⍠('Follow'parms.follow)⊣path
          (0⊃r)←NormalizePath 0⊃r
          r←,⊂r[,(0 1,parms.type~0 1)⍳parms.type]

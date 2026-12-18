@@ -6,7 +6,7 @@
  (rc en more)←##.FilesAndDirs.RmDir ∆Home
  →T.PassesIf 0=rc
 
- :Trap 6
+ :Trap 22
      {}##.FilesAndDirs.Dir ∆Home
      :Return
  :Else

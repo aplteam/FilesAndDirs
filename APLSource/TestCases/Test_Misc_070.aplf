@@ -20,7 +20,7 @@
  ''⎕NPUT tempDir,'/it''s a dir/file'
  →T.GoToTidyUp ##.FilesAndDirs.IsDirEmpty tempDir,'/it''s a dir'
 
- :Trap 6
+ :Trap 22
      {}##.FilesAndDirs.IsDirEmpty tempDir,'/does-not-exist'
      →T.GoToTidyUp 1
  :Else
