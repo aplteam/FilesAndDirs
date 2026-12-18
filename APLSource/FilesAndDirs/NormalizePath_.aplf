@@ -16,7 +16,8 @@
                  path←'\$[_a-zA-Z][_0-9a-zA-Z]*'⎕R{0=≢r←2 ⎕NQ #'GetEnvironment'(1↓⍵.Match):⍵.Match ⋄ r}⊢path
              :EndIf
          :EndIf
-         UNCflag←(⊂2↑path)∊'\\' '//'
+         UNCflag←(⊂2↑path)∊(~isWin)↓'//' '\\'    ⍝ On Linux and Mac OS `//` is just `/`, so only `\\` marks a UNC path there
+         ((path=0⊃sep)/path)←1⊃sep                 ⍝ Before ⎕NPARTS, which on Linux and Mac OS does not take `\` for a separator
          :If expandFlag
              path←⊃,/1 ⎕NPARTS path
              :If ~isWin

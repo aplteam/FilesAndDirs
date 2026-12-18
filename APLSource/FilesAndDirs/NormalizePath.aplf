@@ -11,7 +11,9 @@
 ⍝ is a symbolic link, and a `..` that would climb above the root is dropped, so `/..` becomes `/`.\\
 ⍝ Notes:
 ⍝ * The left argument is not case sensitive.
-⍝ * Any pair of `//` or `\\` is reduced to a single one except the first two.
+⍝ * Any pair of `//` or `\\` is reduced to a single one except the first two on Windows, where they
+⍝   start a UNC path. On Linux and Mac OS only a leading `\\` is kept; any number of leading slashes
+⍝   becomes a single `/`, as the operating system itself treats them: `///tmp` is `/tmp`.
 ⍝ * Environment variables (ENVs) are expanded on all operating systems. However, if an ENV is not
 ⍝   defined or is empty, it is **not** expanded.
  isScalar←⍬≡⍴path

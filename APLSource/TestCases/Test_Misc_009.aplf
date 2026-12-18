@@ -40,7 +40,14 @@
      →T.PassesIf'abc/123'≡##.FilesAndDirs.NormalizePath'abc////123'
      →T.PassesIf'abc/123'≡##.FilesAndDirs.NormalizePath'abc\\\///123'
      →T.PassesIf'\\APLTeam2/abc/123'≡##.FilesAndDirs.NormalizePath'\\APLTeam2\abc\123'    ⍝ Because this is a UNC path!
-     →T.PassesIf'\\APLTeam2/abc/123'≡##.FilesAndDirs.NormalizePath'//APLTeam2\abc\123'    ⍝ Not a UNC path but treated as such - what else would it be?!
+     →T.PassesIf'/APLTeam2/abc/123'≡##.FilesAndDirs.NormalizePath'//APLTeam2\abc\123'      ⍝ Not a UNC path: on Linux and Mac OS `//` is just `/`
+     →T.PassesIf'/tmp/x'≡##.FilesAndDirs.NormalizePath'//tmp/x'
+     →T.PassesIf'/tmp'≡##.FilesAndDirs.NormalizePath'///tmp'
+     →T.PassesIf'/a/b'≡##.FilesAndDirs.NormalizePath'////a//b'
+     →T.PassesIf'/a/b'≡##.FilesAndDirs.NormalizePath'//\a\/b'
+     →T.PassesIf'/a'≡'expand'##.FilesAndDirs.NormalizePath'///a/b/..'
+     →T.PassesIf'/x'≡'expand'##.FilesAndDirs.NormalizePath'\x'                       ⍝ A leading backslash is the root, as without "expand"
+     →T.PassesIf(,'/')≡'expand'##.FilesAndDirs.NormalizePath'\..'
      →T.PassesIf'/APLTeam2/abc'≡'expand'##.FilesAndDirs.NormalizePath'/APLTeam2/abc/123/..'
      →T.PassesIf'/APLTeam2/abc/'≡'expand'##.FilesAndDirs.NormalizePath'/APLTeam2/abc/123/../'
      :If 'Lin'≡APLTreeUtils2.GetOperatingSystem ⍬

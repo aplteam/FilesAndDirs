@@ -31,7 +31,8 @@
      →T.PassesIf(∆'abc/123')≡##.FilesAndDirs.ExpandPath'abc/123'
      →T.PassesIf(∆'abc/123')≡##.FilesAndDirs.ExpandPath'abc////123'
      →T.PassesIf(∆'abc/123')≡##.FilesAndDirs.ExpandPath'abc\\\///123'
-     →T.PassesIf'\\APLTeam2/abc/123'≡##.FilesAndDirs.ExpandPath'//APLTeam2\abc\123'    ⍝ Not a UNC path but treated as such - what else would it be?!
+     →T.PassesIf'/APLTeam2/abc/123'≡##.FilesAndDirs.ExpandPath'//APLTeam2\abc\123'      ⍝ Not a UNC path: on Linux and Mac OS `//` is just `/`
+     →T.PassesIf'/a'≡##.FilesAndDirs.ExpandPath'///a/b/..'
  :EndIf
 
  R←T._OK
