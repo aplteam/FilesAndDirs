@@ -1,0 +1,12 @@
+ UpdateReadme filename;lines;enc;nl;from;to;new;⎕IO
+⍝ Replaces the lines between the markers "<!-- Public:start -->" and "<!-- Public:end -->" in `filename` with the names `Public` returns.
+⍝ Signals an error when a marker is missing; writes the file only when the list has changed.
+ ⎕IO←0
+ (lines enc nl)←⎕NGET filename 1
+ from←lines⍳⊂'<!-- Public:start -->'
+ to←lines⍳⊂'<!-- Public:end -->'
+ ('Public markers missing or out of order in ',filename)⎕SIGNAL 11/⍨(to=≢lines)∨from≥to
+ new←((1+from)↑lines),(⊂'```'),('  '∘,¨##.FilesAndDirs.Public),(⊂'```'),to↓lines
+ :If new≢lines
+     {}(new enc nl)⎕NPUT filename 1
+ :EndIf

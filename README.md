@@ -39,8 +39,9 @@ Of course this means that on Linux and Mac OS, `FilesAndDirs` cannot handle name
 ]Tatin.InstallPackage [Tatin]FilesAndDirs /path/to/installFolder
 ```
 
-## Methods 
+## API
 
+<!-- Public:start -->
 ```
   AddTrailingSep
   Cd
@@ -49,6 +50,7 @@ Of course this means that on Linux and Mac OS, `FilesAndDirs` cannot handle name
   DateToReal
   DeleteFile
   Dir
+  Dir2
   EnforceBackslash
   EnforceSlash
   ExecNfunction
@@ -65,7 +67,9 @@ Of course this means that on Linux and Mac OS, `FilesAndDirs` cannot handle name
   IsFile
   IsSymbolicLink
   ListDirs
+  ListDirs2
   ListFiles
+  ListFiles2
   MkDir
   NCREATE
   NGET
@@ -75,9 +79,11 @@ Of course this means that on Linux and Mac OS, `FilesAndDirs` cannot handle name
   PWD
   PolishCurrentDir
   RmDir
-  RmDirByForce       
+  RmDirByForce
+  SORT_ALPH
   Version
-  YoungerThan        
+  YoungerThan
 ```
+<!-- Public:end -->
 
 `FilesAndDirs` needs version 18.0 Unicode of Dyalog APL, or better.

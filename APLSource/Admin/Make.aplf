@@ -46,6 +46,7 @@
      path←C.HOME,'/',C.CIDER.distributionFolder
      M.RecreateFolder path
      {}⎕SE.Tatin.CreateAPIfromCFG ##.FilesAndDirs cfg
+     UpdateReadme C.HOME,'/README.md'
      parms←⎕SE.Tatin.CreateBuildParms C.HOME
      parms.targetPath←C.CIDER.distributionFolder
      parms.version←cfg.version
