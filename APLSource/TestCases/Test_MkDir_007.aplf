@@ -1,0 +1,17 @@
+ R←Test_MkDir_007(stopFlag batchFlag);⎕TRAP;tempDir;filename
+⍝ MkDir returns 0 when the path exists as a file, and leaves the file alone.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ tempDir←##.FilesAndDirs.GetTempSubDir⊃⎕SI
+ filename←tempDir,'/file.txt'
+ (⊂'x')⎕NPUT filename
+ →T.GoToTidyUp 0≠##.FilesAndDirs.MkDir filename
+ →T.GoToTidyUp~##.FilesAndDirs.IsFile filename
+ →T.GoToTidyUp 1 0≢##.FilesAndDirs.MkDir(tempDir,'/sub')filename
+
+ R←T._OK
+
+∆TidyUp:
+ {}##.FilesAndDirs.RmDir tempDir
+⍝Done
