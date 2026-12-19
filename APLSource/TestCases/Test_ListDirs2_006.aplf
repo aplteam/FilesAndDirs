@@ -12,7 +12,7 @@
      R←T._OK
 
 ∆TidyUp:
-     {}##.FilesAndDirs.RmDirByForce tempDir
+     {}##.FilesAndDirs.RmDir tempDir
 
  :Else
      R←T._LinuxOnly

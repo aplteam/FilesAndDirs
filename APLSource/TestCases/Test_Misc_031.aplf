@@ -23,4 +23,4 @@
 
 ∆TidyUp:
  ⎕NUNTIE tno
- Assert~⊃##.FilesAndDirs.RmDirByForce tempDir
+ Assert~⊃##.FilesAndDirs.RmDir tempDir
