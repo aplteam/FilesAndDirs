@@ -1,0 +1,23 @@
+ R←Test_Misc_091(stopFlag batchFlag);⎕TRAP;os;tmpdir;expected
+⍝ GetTempPath honours the environment variable TMPDIR on Linux and Mac OS, and falls back to the default otherwise.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ os←APLTreeUtils2.GetOperatingSystem ⍬
+ :If 'Win'≡os
+     R←T._LinuxOrMacOnly
+     :Return
+ :EndIf
+
+ tmpdir←2 ⎕NQ #'GetEnvironment' 'TMPDIR'
+ :If 0=≢tmpdir
+ :OrIf ~##.FilesAndDirs.IsDir tmpdir
+     expected←(1+'Mac'≡os)⊃'/tmp/' '/private/tmp/'
+ :Else
+     expected←##.FilesAndDirs.NormalizePath tmpdir
+     expected,←'/'/⍨'/'≠⊃⌽expected
+ :EndIf
+ →T.PassesIf expected≡##.FilesAndDirs.GetTempPath
+ →T.PassesIf'/'=⊃⌽##.FilesAndDirs.GetTempPath
+
+ R←T._OK
