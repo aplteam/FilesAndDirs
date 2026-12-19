@@ -1,0 +1,16 @@
+ R←Test_ListFiles_006(stopFlag batchFlag);⎕TRAP;tempDir;Names
+⍝ ListFiles accepts wildcards that sit only in the extension, like a.* or b.t?t.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ tempDir←∆CreateMixedCaseFolder⊃⎕SI
+ Names←{⊃,/1↓⎕NPARTS ⍵}¨
+ →T.GoToTidyUp(,⊂'a.txt')≢Names ##.FilesAndDirs.ListFiles tempDir,'/a.*'
+ →T.GoToTidyUp(,⊂'b.txt')≢Names ##.FilesAndDirs.ListFiles tempDir,'/b.t?t'
+ →T.GoToTidyUp~'a-b.txt' 'a_b.txt'∆LazyMatch Names ##.FilesAndDirs.ListFiles tempDir,'/a?b.*'   ⍝ Not a*.*: Windows would add A1.txt
+
+ R←T._OK
+
+∆TidyUp:
+ {}##.FilesAndDirs.RmDir tempDir
+⍝Done

@@ -13,7 +13,7 @@ r←{x}ListFiles path;buff;recursiveFlag;part1;part2;recursive;depth
  x←{0<⎕NC ⍵:⍎⍵ ⋄ ''⍬}'x'
  x←⊂∘,⍣((⊃' '=1↑0⍴↑x)∧1=≡x)⊣x
  (recursive depth)←2↑x,(≢x)↓0 ⍬
- :If ∧/~'?*'∊1⊃⎕NPARTS path
+ :If ~∨/'?*'∊⊃,/1↓⎕NPARTS path      ⍝ Wildcards may sit in the name or just in the extension, like `foo.*`
      path←AddTrailingSep path
  :EndIf
  path←NormalizePath path
