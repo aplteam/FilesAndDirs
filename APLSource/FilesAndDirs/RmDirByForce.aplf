@@ -23,7 +23,7 @@
      msg←'Not a directory'
  :Else
      os←⎕C APLTreeUtils2.GetOperatingSystem ⍬
-     max←5+3×os≢'win'
+     max←5    ⍝ Attempts; the delays between them add up to 2 seconds
      flag←i←0
      :Repeat
          :Trap 11

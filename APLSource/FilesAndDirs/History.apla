@@ -14,6 +14,8 @@
  '    also when `path` only leads there, like `/tmp/..` or `.`. So far only the literal `/..` was refused.'
  '  * `RmDirByForce` crashed with a VALUE ERROR when the directory could not be removed; it now returns 1 and the messages.'
  '    On Linux and Mac OS it now quotes `path` safely, so characters like `$` and the backtick in a name do no harm.'
+ '  * `RmDirByForce` now makes at most 5 attempts on all platforms (2 seconds of delays in all) when a directory cannot be'
+ '    removed; on Linux and Mac OS it used to make 8, which took 5.6 seconds before giving up.'
  '  * `ListDirs2 ''''` listed the root directory rather than the current directory.'
  '  * `ListFiles2 ''''` and `ListFiles2 ''*.txt''` signalled "Right argument is not a directory"; both now use the current directory.'
  '  * `ListFiles2` and `ListFiles` signalled an error when the only wildcard was in the extension, like `foo.*`.'
