@@ -41,10 +41,14 @@
                      flags ⎕NDELETE path
                      flag←1
                  :Else
+                     qdmx←⎕DMX                      ⍝ First: IsDirEmpty below may reset ⎕DMX
+                     :If mustBeEmpty
+                     :AndIf ~IsDirEmpty path
+                         counter←4                  ⍝ Not empty: waiting would not change that
+                     :EndIf
                      :If 4>counter←counter+1
                          ⎕DL 0.1×counter
                      :Else
-                         qdmx←⎕DMX
                          en←qdmx.EN
                          more←qdmx.EM
                          flag←rc←1

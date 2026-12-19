@@ -29,6 +29,8 @@
  '  * `EnforceSlash` and `EnforceBackslash` now accept a vector of paths; until now they returned it unchanged.'
  '  * `IsDir`, `IsFile` and `IsSymbolicLink` failed with a LENGTH ERROR on a list of paths containing a single-character path.'
  '  * `DeleteFile` deleted empty directories; it now leaves directories alone.'
+ '  * `ExecNfunction` now signals 22 at once when the folder of a target does not exist, and `1 RmDir` gives up at once'
+ '    on a directory that is not empty; both used to try several times with delays first.'
  '  * `MkDir` returned 1 when `⎕MKDIR` reported success but the directory never showed up; it now checks. The documentation'
  '    promised retries after the errors 19 and 22, which never happened: it now says that these errors make `success` 0.'
  '  * Documentation: `depth` in `ListDirs2` was described off by one, `recurse` 1 versus 2 is explained, the ADOC section'
