@@ -1,0 +1,16 @@
+ R←Test_Misc_090(stopFlag batchFlag);⎕TRAP;younger;older
+⍝ YoungerThan tells apart files written just 50 milliseconds apart.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ older←'./Tests/YoungerThan/older.txt'
+ {}(⊂'older')⎕NPUT older 1
+ ⎕DL 0.05
+ younger←'./Tests/YoungerThan/younger.txt'
+ {}(⊂'younger')⎕NPUT younger 1
+
+ →T.PassesIf younger ##.FilesAndDirs.YoungerThan older
+ →T.PassesIf~older ##.FilesAndDirs.YoungerThan younger
+ →T.PassesIf~older ##.FilesAndDirs.YoungerThan older
+
+ R←T._OK

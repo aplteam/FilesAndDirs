@@ -1,5 +1,5 @@
- bool←file1 YoungerThan file2;real1;real2
-⍝ Returns a Boolean with 1 in case `file1` is "younger" than `file2`
- real1←DateToReal GetModifiedDate file1
- real2←DateToReal GetModifiedDate file2
- bool←real1>real2
+ bool←file1 YoungerThan file2
+⍝ Returns a Boolean with 1 in case `file1` is "younger" than `file2`.\
+⍝ The "Modified" dates are compared down to the millisecond. How precise they are depends on the file system:
+⍝ FAT, for example, records only every second second.
+ bool←>/1 ⎕DT GetModifiedDate¨file1 file2   ⍝ Day numbers with a fraction that resolves milliseconds
