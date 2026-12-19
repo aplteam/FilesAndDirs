@@ -1,4 +1,4 @@
- r←{parms_}Dir path;buff;list;more;parms;rc;extension;filename;folder;subFolders;pattern;isrecursiveCall
+ r←{parms_}Dir path;buff;list;more;parms;rc;extension;filename;folder;subFolders;pattern;isrecursiveCall;type
 ⍝ By default this function returns a list with filenames and directory name.
 ⍝ You may request further information by specifying `type`.\\
 ⍝ Without a trailing slash and any wildcards `path` is expected to be either a filename or the
@@ -64,7 +64,7 @@
      :If 'Win'≢APLTreeUtils2.GetOperatingSystem ⍬
      :OrIf ~{(':'=0⊃⍵)∧CurrentSep=1⊃⍵}¯2↑path
          :Trap 19 22
-             'Not a directory'⎕SIGNAL 11/⍨1≠1 ⎕NINFO⊣path
+             type←1 ⎕NINFO⊣path
          :Else
              :If 1 5 'Access is denied.'≢⎕DMX.OSError
                  ({1↓⊃,/(⎕UCS 13),¨⍵}⎕DMX.DM)⎕SIGNAL ⎕EN
@@ -72,6 +72,7 @@
                  :Return
              :EndIf
          :EndTrap
+         'Not a directory'⎕SIGNAL 22/⍨1≠type      ⍝ Outside the trap, which would catch the 22
      :EndIf
      :Trap 10 19 22
          r←(0 1,parms.type~0 1)⎕NINFO⍠('Follow'parms.follow)('Wildcard' 1)⊣path,'*'

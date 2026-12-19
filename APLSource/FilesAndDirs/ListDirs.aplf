@@ -24,7 +24,7 @@
      '"path" must not carry wildcard chars in case "Recursive" is specified'⎕SIGNAL 11
  :EndIf
  path,←(~∨/'?*'∊path)/CurrentSep
- 'Right argument is not a directory'⎕SIGNAL 11/⍨0=IsDir{~∨/'*?'∊⍵:⍵ ⋄ 0⊃⎕NPARTS ⍵}path
+ 'Right argument is not a directory'⎕SIGNAL 22/⍨0=IsDir{~∨/'*?'∊⍵:⍵ ⋄ 0⊃⎕NPARTS ⍵}path
  :Trap 10 19 22
      buff←(0 1)⎕NINFO⍠('Wildcard' 1)⊣path,'*'
  :Else

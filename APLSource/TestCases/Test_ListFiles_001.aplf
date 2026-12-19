@@ -19,7 +19,7 @@
      →T.PassesIf'Wildcard characters are allowed only in the last part of a path'≡⊃⎕DM
  :EndTrap
 
- :Trap 11
+ :Trap 22
      {}##.FilesAndDirs.ListFiles ∆Home,'/DoesNotExist/Sub'
      →T.FailsIf 1
  :Else

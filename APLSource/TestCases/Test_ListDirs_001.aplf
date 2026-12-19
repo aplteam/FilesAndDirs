@@ -21,7 +21,7 @@
      →T.PassesIf'"path" must not carry wildcard chars in case "Recursive" is specified'≡qdmx.EM
  :EndTrap
 
- :Trap 11
+ :Trap 22
      {}##.FilesAndDirs.ListDirs ∆Home,'/does-nox-exist/Sub*'
      →T.FailsIf 1
  :Else

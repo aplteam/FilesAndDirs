@@ -15,7 +15,7 @@
 
  →T.PassesIf 2=≢##.FilesAndDirs.ListDirs2 ∆Home,'/Second/Sub*'
 
- :Trap 11
+ :Trap 22
      {}##.FilesAndDirs.ListDirs2 ∆Home,'/does-nox-exist/Sub*'
      →T.FailsIf 1
  :Else

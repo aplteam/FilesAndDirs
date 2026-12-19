@@ -24,6 +24,7 @@
 ⍝ ```\\
 ⍝ `recurse` is 0 (default) for just the contents of `path`, 1 for everything below `path`, and 2 for the same but
 ⍝ skipping any directory that cannot be read; with 1 such a directory signals a FILE ACCESS ERROR (19).\\
+⍝ Signals error 22 ("Right argument is not a directory") when the folder part of `path` is not a directory.\\
 ⍝ `depth` limits how far `recurse` goes down: 0 lists just the contents of `path`, 1 adds the contents of its
 ⍝ sub-directories, and so on; ¯1 (default) means all levels. `depth` is ignored when `recurse` is 0.\\
 ⍝ An empty `path` stands for the current directory.\\
@@ -46,7 +47,7 @@
  'Wildcard characters are allowed only in the last part of a path'⎕SIGNAL 11/⍨∨/'?*'∊part1
  path↓⍨←-CurrentSep=¯1↑path
  path,←(~∨/'?*'∊path)/CurrentSep
- 'Right argument is not a directory'⎕SIGNAL 11/⍨0=IsDir{~∨/'*?'∊⍵:⍵ ⋄ 0⊃⎕NPARTS ⍵}path
+ 'Right argument is not a directory'⎕SIGNAL 22/⍨0=IsDir{~∨/'*?'∊⍵:⍵ ⋄ 0⊃⎕NPARTS ⍵}path
  options←('recurse'parms.recurse)('type'(0 1))('sort'parms.sort)
  :If flag
  :AndIf parms.depth≠¯1
