@@ -86,4 +86,4 @@ Of course this means that on Linux and Mac OS, `FilesAndDirs` cannot handle name
 ```
 <!-- Public:end -->
 
-`FilesAndDirs` needs version 18.0 Unicode of Dyalog APL, or better.
+`FilesAndDirs` needs version 18.2 Unicode of Dyalog APL, or better. The parameter `depth` of `Dir2`, `ListFiles2` and `ListDirs2` requires 19.0 or better: on 18.2 it signals a DOMAIN ERROR.

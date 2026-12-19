@@ -10,6 +10,8 @@
  '    `RmDir` now reports `en` 22 for "Not a directory".'
  '  * BREAKING CHANGE: `GetTempPath` now honours the environment variable `TMPDIR` on Linux and Mac OS when it names an existing'
  '    directory. On Mac OS that is normally a directory private to the user under `/var/folders/` rather than `/private/tmp/`.'
+ '  * BREAKING CHANGE: `FilesAndDirs` now requires Dyalog 18.2 or later (was 18.0). The parameter `depth` of `Dir2`, `ListFiles2`'
+ '    and `ListDirs2` requires 19.0: on 18.2 it now signals a DOMAIN ERROR with a clear message rather than a mysterious one.'
  '  * BREAKING CHANGE: `RmDir` and `RmDirByForce` refuse a root directory, the current directory and any of its parents,'
  '    also when `path` only leads there, like `/tmp/..` or `.`. So far only the literal `/..` was refused.'
  '  * `RmDirByForce` crashed with a VALUE ERROR when the directory could not be removed; it now returns 1 and the messages.'

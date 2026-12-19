@@ -9,6 +9,7 @@
 ⍝ Signals error 22 ("Right argument is not a directory") when the folder part of `path` is not a directory.\\
 ⍝ `depth` limits how far `recurse` goes down: 0 lists just the contents of `path`, 1 adds the contents of its
 ⍝ sub-directories, and so on; ¯1 (default) means all levels. `depth` is ignored when `recurse` is 0.\\
+⍝ `depth` requires Dyalog 19.0 or later: on 18.2, setting it while `recurse` is not 0 signals 11 (DOMAIN ERROR).\\
 ⍝ An empty `path` stands for the current directory.\\
 ⍝ By default the result is sorted the same way on all platforms: case-insensitively, folder by folder
 ⍝ (the contents of a folder follow the folder directly), with `File` before `file`.\\
@@ -27,6 +28,7 @@
  :If 0<⎕NC'parms_'
      parms SetParms parms_
  :EndIf
+ AssertDepthWorks parms
  path←NormalizePath,path
  :If 0=≢path
      path←PWD

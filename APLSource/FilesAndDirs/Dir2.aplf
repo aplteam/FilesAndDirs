@@ -28,7 +28,7 @@
 ⍝ Note that the names of parameters are case sensitive.\\
 ⍝ |Parameter|Default|Meaning|
 ⍝ |---------|-------|-------|
-⍝ | depth   | ¯1    | Ignored when `recurse` is 0.<<br>>Use this to restrict the number of times `Dir2` goes down the directory tree: 0 lists just the contents of `path`, 1 adds the contents of its sub-directories, and so on.<<br>>¯1 means search all levels of sub directories.<<br>>See `⎕NINFO`'s help on the second element of the `Recurse` options for details.|
+⍝ | depth   | ¯1    | Ignored when `recurse` is 0.<<br>>Use this to restrict the number of times `Dir2` goes down the directory tree: 0 lists just the contents of `path`, 1 adds the contents of its sub-directories, and so on.<<br>>¯1 means search all levels of sub directories.<<br>>See `⎕NINFO`'s help on the second element of the `Recurse` options for details.<<br>>Requires Dyalog 19.0 or later: on 18.2, setting it while `recurse` is not 0 signals 11 (DOMAIN ERROR).|
 ⍝ | follow  |  1    | 1=follow symbolic links, meaning that the properties shown are those of the file the link points to rather than the link. |
 ⍝ | recurse |  0    | 1=scan `path` recursively; may crash with "ACCESS DENIED"; 2=like 1 but ignores directories/files that cause "ACCESS DENIED"|
 ⍝ | sort    |  1    | 1=sort the result (see below); 0=keep the order in which the operating system delivers the names.|
@@ -48,6 +48,7 @@
  :If 0<⎕NC'parms_'
      parms SetParms parms_
  :EndIf
+ AssertDepthWorks parms
  :If 0=≢path ⋄ :OrIf (,'.')≡,path
      path←PWD,CurrentSep
  :EndIf

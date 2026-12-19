@@ -1,4 +1,4 @@
- R←Test_ListDirs2_003(stopFlag batchFlag);⎕TRAP;list;list2;parms
+ R←Test_ListDirs2_003(stopFlag batchFlag);⎕TRAP;list;list2;parms;qdmx
 ⍝ Test the ListDirs2 method on a folder with "depth" specified but passed left argument as key-values pairs.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
@@ -7,10 +7,24 @@
  parms.recurse←2
  list←parms ##.FilesAndDirs.ListDirs2 ∆Home,'/'                         ⍝ All sub-levels
 
- parms.depth←1
- list2←parms ##.FilesAndDirs.ListDirs2 ∆Home,'/'                        ⍝ Only one sub-level
+ :If APLTreeUtils2.AtLeastVersion 19
 
- →T.PassesIf>/≢¨list list2                                              ⍝ list2 must be smaller than list
- →T.PassesIf 1 0 APLTreeUtils2.LazyMatch∪{+/⍵∊'/\'}¨(1+≢∆Home)↓¨list2   ⍝ Either 0 or 1 seperators after removing path
+     parms.depth←1
+     list2←parms ##.FilesAndDirs.ListDirs2 ∆Home,'/'                        ⍝ Only one sub-level
+
+     →T.PassesIf>/≢¨list list2                                              ⍝ list2 must be smaller than list
+     →T.PassesIf 1 0 APLTreeUtils2.LazyMatch∪{+/⍵∊'/\'}¨(1+≢∆Home)↓¨list2   ⍝ Either 0 or 1 seperators after removing path
+
+ :Else
+
+     :Trap 11
+         {}('recurse' 1)('depth' 1)##.FilesAndDirs.Dir2 ∆Home,'/'
+         →T.FailsIf 1
+     :Else
+         qdmx←⎕DMX
+         →T.PassesIf'The parameter "depth" requires Dyalog 19.0 or later'≡1⊃qdmx.DM
+     :EndTrap
+
+ :EndIf
 
  R←T._OK

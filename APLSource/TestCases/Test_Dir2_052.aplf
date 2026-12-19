@@ -1,0 +1,25 @@
+ R←Test_Dir2_052(stopFlag batchFlag);⎕TRAP;tempDir;qdmx;is19
+⍝ The parameter depth signals a clear DOMAIN ERROR on Dyalog 18.2 and works on 19.0 or later, in Dir2, ListFiles2 and ListDirs2.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ tempDir←##.FilesAndDirs.GetTempSubDir⊃⎕SI
+ is19←APLTreeUtils2.AtLeastVersion 19
+ :Trap 11
+     {}(('recurse' 1)('depth' 0))##.FilesAndDirs.Dir2 tempDir
+     {}(('recurse' 1)('depth' 0))##.FilesAndDirs.ListFiles2 tempDir
+     {}(('recurse' 1)('depth' 0))##.FilesAndDirs.ListDirs2 tempDir
+     →T.GoToTidyUp~is19
+ :Else
+     qdmx←⎕DMX
+     →T.GoToTidyUp is19
+     →T.GoToTidyUp'The parameter "depth" requires Dyalog 19.0 or later'≢qdmx.EM
+ :EndTrap
+ ⍝ Without recurse, depth is ignored, so even 18.2 must not complain
+ {}('depth' 0)##.FilesAndDirs.ListFiles2 tempDir
+
+ R←T._OK
+
+∆TidyUp:
+ {}##.FilesAndDirs.RmDir tempDir
+⍝Done

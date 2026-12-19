@@ -1,18 +1,34 @@
- R←Test_ListDirs2_017(stopFlag batchFlag);⎕TRAP;tempDir;F
+ R←Test_ListDirs2_017(stopFlag batchFlag);⎕TRAP;tempDir;F;qdmx
 ⍝ ListDirs2 with depth 0 lists just path, with depth 1 one more level, and with ¯1 all levels.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- tempDir←##.FilesAndDirs.GetTempSubDir⊃⎕SI
- ##.FilesAndDirs.MkDir tempDir,'/l1/l2/l3'
- F←{(1+≢tempDir)↓¨##.FilesAndDirs.EnforceSlash ⍺ ##.FilesAndDirs.ListDirs2 ⍵}
- →T.GoToTidyUp(,⊂,'l1')≢(('recurse' 1)('depth' 0))F tempDir
- →T.GoToTidyUp'l1' 'l1/l2'≢(('recurse' 1)('depth' 1))F tempDir
- →T.GoToTidyUp'l1' 'l1/l2' 'l1/l2/l3'≢('recurse' 1)F tempDir
- →T.GoToTidyUp(,⊂,'l1')≢('depth' 1)F tempDir                       ⍝ Without recurse, depth is ignored
+ :If APLTreeUtils2.AtLeastVersion 19
+
+     tempDir←##.FilesAndDirs.GetTempSubDir⊃⎕SI
+     ##.FilesAndDirs.MkDir tempDir,'/l1/l2/l3'
+     F←{(1+≢tempDir)↓¨##.FilesAndDirs.EnforceSlash ⍺ ##.FilesAndDirs.ListDirs2 ⍵}
+     →T.GoToTidyUp(,⊂,'l1')≢(('recurse' 1)('depth' 0))F tempDir
+     →T.GoToTidyUp'l1' 'l1/l2'≢(('recurse' 1)('depth' 1))F tempDir
+     →T.GoToTidyUp'l1' 'l1/l2' 'l1/l2/l3'≢('recurse' 1)F tempDir
+     →T.GoToTidyUp(,⊂,'l1')≢('depth' 1)F tempDir                       ⍝ Without recurse, depth is ignored
+
+ :Else
+
+     :Trap 11
+         {}('recurse' 1)('depth' 1)##.FilesAndDirs.Dir2 ∆Home,'/'
+         →T.GoToTidyUp 1
+     :Else
+         qdmx←⎕DMX
+         →T.GoToTidyUp'The parameter "depth" requires Dyalog 19.0 or later'≢1⊃qdmx.DM
+     :EndTrap
+
+ :EndIf
 
  R←T._OK
 
 ∆TidyUp:
- {}##.FilesAndDirs.RmDir tempDir
+ :If 0<⎕NC'tempDir'
+     {}##.FilesAndDirs.RmDir tempDir
+ :EndIf
 ⍝Done

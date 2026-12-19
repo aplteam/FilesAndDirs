@@ -1,18 +1,32 @@
- R←Test_ListFiles2_003(stopFlag batchFlag);⎕TRAP;list;list2;parms
+ R←Test_ListFiles2_003(stopFlag batchFlag);⎕TRAP;list;list2;parms;qdmx
 ⍝ Test the ListFiles2 method with depth←1
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
- parms←⎕NS''
- parms.recurse←2
- list←parms ##.FilesAndDirs.ListFiles2 ∆Home
- →T.PassesIf 0<≢list
+ :If APLTreeUtils2.AtLeastVersion 19
 
- parms.depth←1
- list2←parms ##.FilesAndDirs.ListFiles2 ∆Home
- →T.PassesIf 0<≢list2
- →T.PassesIf</≢¨list2 list
- (list list2)←(1+≢∆Home)↓¨¨list list2
- →T.PassesIf list2 APLTreeUtils2.LazyMatch(1={+/⍵∊'/\'}¨list)/list
+     parms←⎕NS''
+     parms.recurse←2
+     list←parms ##.FilesAndDirs.ListFiles2 ∆Home
+     →T.PassesIf 0<≢list
+
+     parms.depth←1
+     list2←parms ##.FilesAndDirs.ListFiles2 ∆Home
+     →T.PassesIf 0<≢list2
+     →T.PassesIf</≢¨list2 list
+     (list list2)←(1+≢∆Home)↓¨¨list list2
+     →T.PassesIf list2 APLTreeUtils2.LazyMatch(1={+/⍵∊'/\'}¨list)/list
+
+ :Else
+
+     :Trap 11
+         {}('recurse' 1)('depth' 1)##.FilesAndDirs.Dir2 ∆Home,'/'
+         →T.FailsIf 1
+     :Else
+         qdmx←⎕DMX
+         →T.PassesIf'The parameter "depth" requires Dyalog 19.0 or later'≡1⊃qdmx.DM
+     :EndTrap
+
+ :EndIf
 
  R←T._OK
