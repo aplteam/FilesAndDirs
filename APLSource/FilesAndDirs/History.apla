@@ -4,6 +4,8 @@
  '    case-insensitively, folder by folder, with `File` before `file`. So far `Dir2` and `ListDirs2` sorted only the letters'
  '    A-Z (other characters kept the order the file system delivered), and `ListFiles2` did not sort at all.'
  '    The new parameter `sort` (default 1) can be set to 0 to get the order the operating system delivers.'
+ '  * New parameter `dropPath` (default 0) for `Dir2`, `ListFiles2` and `ListDirs2`: with 1 the names are returned relative to'
+ '    the folder that was listed, which is more reliable than dropping the folder yourself (issue #6).'
  '  * `SORT_ALPH` is not used anymore by `FilesAndDirs` itself; it remains available but is deprecated.'
  '  * BREAKING CHANGE: "Does not exist" and "Not a directory" are now signalled as 22 (FILE NAME ERROR) rather than 6 '
  '    (VALUE ERROR) by `Dir2`, `Dir`, `IsDirEmpty`, `ListFiles2`, `ListDirs2`, `ListFiles`, `ListDirs` and `ExecNfunction`;'

@@ -1,8 +1,8 @@
  r←{parms_}ListFiles2 path;buff;part1;part2;parms;options
 ⍝ Lists all files (but nothing else) in `path`.\\
 ⍝ `path` must of course be a directory.
-⍝ You can pass a namespace with parameters `recurse` (default: 0), `depth` (default: ¯1) and `sort`
-⍝ (default: 1; 0 keeps the order in which the operating system delivers the names) set;
+⍝ You can pass a namespace with parameters `recurse` (default: 0), `depth` (default: ¯1), `sort`
+⍝ (default: 1; 0 keeps the order in which the operating system delivers the names) and `dropPath` (default: 0) set;
 ⍝ any other name signals "Invalid parameter".
 ⍝ `recurse` is 0 (default) for just the contents of `path`, 1 for everything below `path`, and 2 for the same but
 ⍝ skipping any directory that cannot be read; with 1 such a directory signals a FILE ACCESS ERROR (19).\\
@@ -10,6 +10,8 @@
 ⍝ `depth` limits how far `recurse` goes down: 0 lists just the contents of `path`, 1 adds the contents of its
 ⍝ sub-directories, and so on; ¯1 (default) means all levels. `depth` is ignored when `recurse` is 0.\\
 ⍝ `depth` requires Dyalog 19.0 or later: on 18.2, setting it while `recurse` is not 0 signals 11 (DOMAIN ERROR).\\
+⍝ `dropPath` (default 0): with 1 the names are returned relative to the folder that was listed, which is `path` itself or, with a pattern like `C:/x/*.txt`, its folder part.
+⍝ A recursive listing keeps the sub-folders, like `Sub/file.txt`, so equal names in different sub-folders can be told apart.\
 ⍝ An empty `path` stands for the current directory.\\
 ⍝ By default the result is sorted the same way on all platforms: case-insensitively, folder by folder
 ⍝ (the contents of a folder follow the folder directly), with `File` before `file`.\\
@@ -25,6 +27,7 @@
  parms.recurse←0
  parms.depth←¯1
  parms.sort←1
+ parms.dropPath←0
  :If 0<⎕NC'parms_'
      parms SetParms parms_
  :EndIf
@@ -57,5 +60,8 @@
      r←NormalizePath buff
      :If parms.sort
          r←r[GradePaths r]
+     :EndIf
+     :If parms.dropPath
+         r←(⊃⎕NPARTS path)DropFolder r
      :EndIf
  :EndIf

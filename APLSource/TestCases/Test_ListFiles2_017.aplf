@@ -1,0 +1,28 @@
+ R←Test_ListFiles2_017(stopFlag batchFlag);⎕TRAP;tempDir;U;r;prefix
+⍝ ListFiles2 with dropPath returns names relative to the folder listed, also when that folder carries a double slash.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ tempDir←##.FilesAndDirs.GetTempSubDir⊃⎕SI
+ 3 ⎕MKDIR tempDir,'/Sub/Deep'
+ {(⊂'x')⎕NPUT ⍵ 1}¨tempDir∘,¨'/a.txt' '/Sub/a.txt' '/Sub/Deep/c.md'
+ U←{'/'@(⍸⍵='\')⊢⍵}¨     ⍝ Unix separators, so the expected names read the same on all platforms
+ r←('dropPath' 1)##.FilesAndDirs.ListFiles2 tempDir
+ →T.GoToTidyUp(,⊂'a.txt')≢U r
+ r←(('dropPath' 1)('recurse' 1))##.FilesAndDirs.ListFiles2 tempDir
+ →T.GoToTidyUp'a.txt' 'Sub/a.txt' 'Sub/Deep/c.md'≢U r
+ r←(('dropPath' 1)('recurse' 1))##.FilesAndDirs.ListFiles2 tempDir,'//'
+ →T.GoToTidyUp'a.txt' 'Sub/a.txt' 'Sub/Deep/c.md'≢U r
+ r←(('dropPath' 1)('recurse' 1))##.FilesAndDirs.ListFiles2 tempDir,'/*.md'
+ →T.GoToTidyUp(,⊂'Sub/Deep/c.md')≢U r
+ r←('dropPath' 1)##.FilesAndDirs.ListFiles2 tempDir,'/*.pdf'
+ →T.GoToTidyUp''≢r
+ r←('recurse' 1)##.FilesAndDirs.ListFiles2 tempDir      ⍝ dropPath defaults to 0
+ prefix←⊃U,⊂##.FilesAndDirs.NormalizePath tempDir
+ →T.GoToTidyUp~∧/prefix∘≡¨(≢prefix)↑¨U r
+
+ R←T._OK
+
+∆TidyUp:
+ {}##.FilesAndDirs.RmDir tempDir
+⍝Done
