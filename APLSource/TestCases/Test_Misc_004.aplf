@@ -23,4 +23,7 @@
  R←T._OK
 
 ∆TidyUp:
- ##.FilesAndDirs.DeleteFile myTempFile
+ :If 2=⎕NC'tno'
+     ⎕NUNTIE ⎕NNUMS∩tno
+ :EndIf
+ {}##.FilesAndDirs.DeleteFile myTempFile myTempFile2

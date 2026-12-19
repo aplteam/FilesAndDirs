@@ -1,10 +1,12 @@
- R←Test_Misc_020(stopFlag batchFlag);⎕TRAP;extension;filename;path;tempFilename1;tempFilename2;tempFilename4;tempFilename3;tempFilename5
+ R←Test_Misc_020(stopFlag batchFlag);⎕TRAP;extension;filename;path;tempFilename1;tempFilename2;tempFilename4;tempFilename3;tempFilename5;files
 ⍝ Test the GetTempFilename2 method
 ⍝ See also the test for the `GetTempFilename` method.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
+ files←⍬
 
  tempFilename1←##.FilesAndDirs.GetTempFilename2''
+ files,←⊂tempFilename1
  (path filename extension)←⎕NPARTS tempFilename1
  →T.GoToTidyUp path≢##.FilesAndDirs.GetTempPath
  →T.GoToTidyUp'.tmp'≢extension
@@ -12,6 +14,7 @@
  →T.GoToTidyUp 1≠##.FilesAndDirs.IsFile tempFilename1
 
  tempFilename2←'html'##.FilesAndDirs.GetTempFilename2''
+ files,←⊂tempFilename2
  (path filename extension)←⎕NPARTS tempFilename2
  →T.GoToTidyUp path≢##.FilesAndDirs.GetTempPath
  →T.GoToTidyUp'.html'≢extension
@@ -19,6 +22,7 @@
  →T.GoToTidyUp 1≠##.FilesAndDirs.IsFile tempFilename2
 
  tempFilename3←'.html'##.FilesAndDirs.GetTempFilename2''
+ files,←⊂tempFilename3
  (path filename extension)←⎕NPARTS tempFilename3
  →T.GoToTidyUp path≢##.FilesAndDirs.GetTempPath
  →T.GoToTidyUp'.html'≢extension
@@ -26,6 +30,7 @@
  →T.GoToTidyUp 1≠##.FilesAndDirs.IsFile tempFilename3
 
  tempFilename4←'dyalog'##.FilesAndDirs.GetTempFilename2'FOO'
+ files,←⊂tempFilename4
  (path filename extension)←⎕NPARTS tempFilename4
  →T.GoToTidyUp path≢##.FilesAndDirs.GetTempPath
  →T.GoToTidyUp'.dyalog'≢extension
@@ -33,6 +38,7 @@
  →T.GoToTidyUp 1≠##.FilesAndDirs.IsFile tempFilename4
 
  tempFilename5←''##.FilesAndDirs.GetTempFilename2'FOO'
+ files,←⊂tempFilename5
  (path filename extension)←⎕NPARTS tempFilename5
  →T.GoToTidyUp path≢##.FilesAndDirs.GetTempPath
  →T.GoToTidyUp''≢extension
@@ -42,4 +48,4 @@
  R←T._OK
 
 ∆TidyUp:
- {0::r←⍬ ⋄ ##.FilesAndDirs.DeleteFile ⍵}¨tempFilename1 tempFilename2 tempFilename3 tempFilename4
+ {}##.FilesAndDirs.DeleteFile¨files

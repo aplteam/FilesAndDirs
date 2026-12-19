@@ -11,9 +11,9 @@
  →T.GoToTidyUp 1≠##.FilesAndDirs.IsDir tempSubDir
  ##.FilesAndDirs.RmDir tempSubDir
 
- tempSubDir←##.FilesAndDirs.GetTempSubDir'Foo/Goo/Zoo'
+ tempSubDir←##.FilesAndDirs.GetTempSubDir(⊃⎕SI),'/Goo/Zoo'
  (path folder)←2↑⎕NPARTS tempSubDir
- →T.GoToTidyUp≢/##.FilesAndDirs.NormalizePath¨path((##.FilesAndDirs.NormalizePath ##.FilesAndDirs.GetTempPath,'/Foo/Goo'),'/')
+ →T.GoToTidyUp≢/##.FilesAndDirs.NormalizePath¨path((##.FilesAndDirs.NormalizePath ##.FilesAndDirs.GetTempPath,'/',(⊃⎕SI),'/Goo'),'/')
  →T.GoToTidyUp'Zoo'≢⊃'_'APLTreeUtils2.Split folder
  →T.GoToTidyUp 1≠##.FilesAndDirs.IsDir tempSubDir
  ##.FilesAndDirs.RmDir tempSubDir
@@ -30,4 +30,7 @@
 
 ∆TidyUp:
  :Trap 0 ⋄ {}##.FilesAndDirs.RmDir tempSubDir ⋄ :EndTrap
+ :If ##.FilesAndDirs.IsDir ##.FilesAndDirs.GetTempPath,⊃⎕SI
+     {}##.FilesAndDirs.RmDir ##.FilesAndDirs.GetTempPath,⊃⎕SI   ⍝ Holds Goo, created on the way to Zoo
+ :EndIf
 ⍝Done
