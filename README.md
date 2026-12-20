@@ -74,6 +74,7 @@ Of course this means that on Linux and Mac OS, `FilesAndDirs` cannot handle name
   NCREATE
   NGET
   NNAMES
+  NPARTS
   NPUT
   NormalizePath
   PWD

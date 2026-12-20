@@ -1,0 +1,23 @@
+ R←Test_Misc_094(stopFlag batchFlag);⎕TRAP;sep;cwd;d;N;NP
+⍝ NPARTS splits the expanded and normalized path, so "." and ".." are removed the same way on all platforms.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ N←##.FilesAndDirs.NormalizePath
+ NP←##.FilesAndDirs.NPARTS
+ sep←##.FilesAndDirs.CurrentSep
+ cwd←##.FilesAndDirs.PWD
+ d←(2×'Win'≡APLTreeUtils2.GetOperatingSystem ⍬)↑cwd           ⍝ The drive on Windows, like C:, and nothing elsewhere
+
+ →T.PassesIf((d,N'/')(,'a')'')≡NP'/a/b/..'                ⍝ ,'a': a single character in quotes is a scalar
+ →T.PassesIf((d,N'/a/')(,'c')'.txt')≡NP'/a/b/../c.txt'
+ →T.PassesIf((d,N'/a/')(,'b')'')≡NP'/a/./b'
+ →T.PassesIf((d,N'/a/b/')'' '')≡NP'/a/b/'                       ⍝ A trailing separator still matters
+ →T.PassesIf((d,N'/')'' '')≡NP'/..'
+ →T.PassesIf((d,N'/a/')(,'*')'.txt')≡NP'/a/b/../*.txt'
+ →T.PassesIf((cwd,sep,'a',sep)(,'c')'')≡NP'a\b\..\c'               ⍝ Relative, with backslashes, on all platforms
+ →T.PassesIf((cwd,sep)'' '')≡NP''                               ⍝ The current directory
+ →T.PassesIf(((d,N'/')(,'a')'')((d,N'/x/')(,'y')'.z'))≡NP'/a/b/..' '/x/y.z'
+
+ R←T._OK
+⍝Done
