@@ -56,7 +56,7 @@
  isrecursiveCall←parms.recursiveCall
  :If 0=≢path
  :OrIf (,'.')≡,path
-     path←PWD,CurrentSep
+     path←AddTrailingSep PWD
  :EndIf
  path↓⍨←-(CurrentSep,'*')≡¯2↑path
  :If CurrentSep=¯1↑{⍵↓⍨-'*'=¯1↑⍵}path

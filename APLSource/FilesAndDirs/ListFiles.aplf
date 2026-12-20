@@ -20,7 +20,7 @@ r←{x}ListFiles path;buff;recursiveFlag;part1;part2;recursive;depth
  (part1 part2)←APLTreeUtils2.SplitPath path
  'Wildcard characters are allowed only in the last part of a path'⎕SIGNAL 11/⍨∨/'?*'∊part1
  'Right argument is not a directory'⎕SIGNAL 22/⍨0=IsDir part1
- path↓⍨←-CurrentSep=¯1↑path
+ path←DropTrailingSep path
  recursiveFlag←'recursive'≡⎕C{0<⎕NC ⍵:⍎⍵ ⋄ ''}'recursive'
  path,←(~∨/'?*'∊path)/CurrentSep
  :If 0=≢buff←('recursive'recursiveFlag)('type'(0 1))('depth'depth)Dir path

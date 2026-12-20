@@ -52,7 +52,7 @@
  :EndIf
  AssertDepthWorks parms
  :If 0=≢path ⋄ :OrIf (,'.')≡,path
-     path←PWD,CurrentSep
+     path←AddTrailingSep PWD
  :EndIf
  path,←(CurrentSep=¯1↑path)/'*'
  recurse←0

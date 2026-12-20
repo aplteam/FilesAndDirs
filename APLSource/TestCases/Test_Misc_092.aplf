@@ -1,0 +1,14 @@
+ R←Test_Misc_092(stopFlag batchFlag);⎕TRAP
+⍝ DropTrailingSep drops one trailing slash or backslash and leaves everything else alone.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ →T.PassesIf'/a/b'≡##.FilesAndDirs.DropTrailingSep'/a/b/'
+ →T.PassesIf'C:\a'≡##.FilesAndDirs.DropTrailingSep'C:\a\'
+ →T.PassesIf'/a/b'≡##.FilesAndDirs.DropTrailingSep'/a/b'
+ →T.PassesIf'/a/'≡##.FilesAndDirs.DropTrailingSep'/a//'          ⍝ Only one
+ →T.PassesIf''≡##.FilesAndDirs.DropTrailingSep'/'
+ →T.PassesIf''≡##.FilesAndDirs.DropTrailingSep''
+
+ R←T._OK
+⍝Done

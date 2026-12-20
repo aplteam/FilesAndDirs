@@ -1,0 +1,20 @@
+ R←Test_Misc_093(stopFlag batchFlag);⎕TRAP;old;root
+⍝ PWD returns the root with its separator when the current directory is the root, like / or C:\.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ →T.PassesIf ##.FilesAndDirs.CurrentSep≠¯1↑##.FilesAndDirs.PWD      ⍝ Elsewhere there is no trailing separator
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     root←3↑##.FilesAndDirs.PWD
+ :Else
+     root←,'/'
+ :EndIf
+ old←##.FilesAndDirs.Cd root
+ →T.GoToTidyUp root≢##.FilesAndDirs.PWD
+ →T.GoToTidyUp 0=≢##.FilesAndDirs.ListDirs2''                       ⍝ Lists the root, not nothing
+
+ R←T._OK
+
+∆TidyUp:
+ {}##.FilesAndDirs.Cd old
+⍝Done

@@ -17,7 +17,7 @@
  path←NormalizePath,path
  (part1 part2)←APLTreeUtils2.SplitPath path
  'Wildcard characters are allowed only in the last part of a path'⎕SIGNAL 11/⍨∨/'?*'∊part1
- path↓⍨←-CurrentSep=¯1↑path
+ path←DropTrailingSep path
  recursiveFlag←{0=⎕NC ⍵:0 ⋄ w←⍎⍵ ⋄ 0=1↑0⍴w:w ⋄ 'recursive'≡⎕C w}'recursive'
  :If recursiveFlag
  :AndIf ∨/'*?'∊path

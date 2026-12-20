@@ -50,7 +50,7 @@
  :EndIf
  (part1 part2)←APLTreeUtils2.SplitPath path
  'Wildcard characters are allowed only in the last part of a path'⎕SIGNAL 11/⍨∨/'?*'∊part1
- path↓⍨←-CurrentSep=¯1↑path
+ path←DropTrailingSep path
  path,←(~∨/'?*'∊path)/CurrentSep
  'Right argument is not a directory'⎕SIGNAL 22/⍨0=IsDir{~∨/'*?'∊⍵:⍵ ⋄ 0⊃⎕NPARTS ⍵}path
  options←('recurse'parms.recurse)('type'(0 1))('sort'parms.sort)('dropPath'parms.dropPath)
