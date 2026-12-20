@@ -1,4 +1,4 @@
- {r}←{refToMakeHelpers}Make flag;M;C;path;zipFilename;res;parms;cfg;noOf;answer;q
+ {r}←{refToMakeHelpers}Make flag;M;C;path;zipFilename;res;parms;cfg;noOf;answer;q;wasNOTIFY
 ⍝ "Make"s this projects.
 ⍝ You may pass a ref pointing to `MakeHelpers` as `⍺`.
 ⍝ If you don't, the function checks whether it's available in `⎕SE`.
@@ -43,6 +43,8 @@
      :If ⎕NULL≡cfg←M.EditPackageConfigFile ##.TatinVars
          ⎕←'Cancelled by user' ⋄ →0
      :EndIf
+     wasNOTIFY←⎕SE.Link.NOTIFY
+     ⎕SE.Link.NOTIFY←0
      path←C.HOME,'/',C.CIDER.distributionFolder
      M.RecreateFolder path
      {}⎕SE.Tatin.CreateAPIfromCFG ##.FilesAndDirs cfg
@@ -51,6 +53,7 @@
      parms.targetPath←C.CIDER.distributionFolder
      parms.version←cfg.version
      zipFilename←⎕SE.Tatin.BuildPackage parms
+     ⎕SE.Link.NOTIFY←wasNOTIFY
      ⎕←'*** New version built successfully:',M.CR,'   ',zipFilename
      r←1
  :EndIf
