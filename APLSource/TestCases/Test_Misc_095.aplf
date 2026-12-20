@@ -1,0 +1,21 @@
+ R←Test_Misc_095(stopFlag batchFlag);⎕TRAP;tempDir;old
+⍝ On Linux and Mac OS, Cd changes the current directory also after the current one was deleted, and returns an empty vector.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     R←T._LinuxOrMacOnly
+     →0
+ :EndIf
+ tempDir←##.FilesAndDirs.GetTempSubDir⊃⎕SI
+ old←##.FilesAndDirs.Cd tempDir
+ 3 ⎕NDELETE tempDir                                ⍝ Not RmDir, which refuses the current directory
+ →T.GoToTidyUp''≢##.FilesAndDirs.Cd old
+ →T.GoToTidyUp old≢##.FilesAndDirs.PWD
+
+ R←T._OK
+
+∆TidyUp:
+ {}##.FilesAndDirs.Cd old
+ {}##.FilesAndDirs.RmDir tempDir
+⍝Done

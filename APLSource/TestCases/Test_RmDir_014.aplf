@@ -1,0 +1,27 @@
+ R←Test_RmDir_014(stopFlag batchFlag);⎕TRAP;parent;tempDir;target;link;old
+⍝ On Linux and Mac OS, RmDir refuses a parent of the current directory also when the path leads there through a symbolic link.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     R←T._LinuxOrMacOnly
+     →0
+ :EndIf
+ parent←'"path" must not be the current directory or one of its parents'
+ tempDir←##.FilesAndDirs.GetTempSubDir⊃⎕SI
+ target←tempDir,'/target'
+ link←tempDir,'/link'
+ ##.FilesAndDirs.MkDir target,'/sub'
+ target ∆CreateDirLink link
+ old←##.FilesAndDirs.Cd link,'/sub'               ⍝ The operating system reports .../target/sub
+ ⍝ Only AssertRemovable is called: it deletes nothing, so a failure costs no directory
+ →T.GoToTidyUp parent≢'##.FilesAndDirs.AssertRemovable'∆RefusalOf link,'/sub'
+ →T.GoToTidyUp parent≢'##.FilesAndDirs.AssertRemovable'∆RefusalOf tempDir      ⍝ On Mac OS the temp folder is under the link /var
+ →T.GoToTidyUp''≢'##.FilesAndDirs.AssertRemovable'∆RefusalOf link               ⍝ Removing the link itself leaves its target alone
+
+ R←T._OK
+
+∆TidyUp:
+ {}##.FilesAndDirs.Cd old
+ {}##.FilesAndDirs.RmDir tempDir
+⍝Done

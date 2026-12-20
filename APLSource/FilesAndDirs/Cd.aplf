@@ -4,7 +4,8 @@
 ⍝ It returns the former current directory as a result.\\
 ⍝ Because an empty right argument has no effect, `Cd ''` effectively reports the
 ⍝ current directory. See also [`PWD`](#) (Print Work Directory).\\
-⍝ Signals error 22 when the current directory cannot be changed to `path`, for example because it does not exist.
+⍝ Signals error 22 when the current directory cannot be changed to `path`, for example because it does not exist.\\
+⍝ On Linux and Mac OS the current directory can be deleted. `Cd` still changes it then, and returns `''`.
  path←NormalizePath path~'"'
  :Select APLTreeUtils2.GetOperatingSystem ⍬
  :Case 'Win'
@@ -21,7 +22,7 @@
          :EndIf
      :EndIf
  :CaseList 'Lin' 'Mac'
-     r←PWD
+     r←CurrentDirIfAny
      :If 0≠≢path
          '∆chdir'⎕NA'I ',OS.GetSharedLib,'| chdir <0T1[]'
          :If 0≠∆chdir⊂path

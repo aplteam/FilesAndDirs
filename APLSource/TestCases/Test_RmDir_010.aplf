@@ -18,7 +18,9 @@
      →T.PassesIf root≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf 3↑##.FilesAndDirs.PWD    ⍝ The drive, like C:\
      →T.PassesIf root≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf'\\server\share'
      →T.PassesIf''≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf'\\server\share\folder'
-     →T.PassesIf parent≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf ⎕C ##.FilesAndDirs.PWD   ⍝ Case does not matter
+ :EndIf
+ :If (⊂APLTreeUtils2.GetOperatingSystem ⍬)∊'Win' 'Mac'
+     →T.PassesIf parent≡'##.FilesAndDirs.AssertRemovable'∆RefusalOf 1 ⎕C ##.FilesAndDirs.PWD   ⍝ Case does not matter
  :EndIf
 
  ⍝ The function itself refuses to remove a parent of the current directory
