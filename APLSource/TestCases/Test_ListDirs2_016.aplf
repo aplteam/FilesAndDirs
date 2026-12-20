@@ -5,7 +5,7 @@
 
  tempDir←∆CreateMixedCaseFolder⊃⎕SI
  old←##.FilesAndDirs.Cd tempDir
- →T.GoToTidyUp(##.FilesAndDirs.ListDirs2 tempDir)≢##.FilesAndDirs.ListDirs2''
+ →T.GoToTidyUp(('dropPath' 1)##.FilesAndDirs.ListDirs2 tempDir)≢('dropPath' 1)##.FilesAndDirs.ListDirs2''   ⍝ Relative: on Mac OS PWD resolves /var to /private/var
  →T.GoToTidyUp 3≠≢##.FilesAndDirs.ListDirs2''
 
  R←T._OK

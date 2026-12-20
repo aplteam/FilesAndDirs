@@ -1,4 +1,4 @@
- R←Test_Misc_008(stopFlag batchFlag);buff;currentDir;myTempDir;tempFile;⎕TRAP
+ R←Test_Misc_008(stopFlag batchFlag);buff;currentDir;myTempDir;tempFile;⎕TRAP;resolvedDir
 ⍝ Test the Cd method
 ⍝ ATTENTION: this function changes the current dir, so make sure it runs through
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
@@ -22,14 +22,16 @@
  :EndIf
  →T.GoToTidyUp ##.FilesAndDirs.PWD≢##.FilesAndDirs.Cd''
  →T.GoToTidyUp 1≠'Create!'##.FilesAndDirs.CheckPath myTempDir,'/aaa/b b/c'
+ {}##.FilesAndDirs.Cd myTempDir
+ resolvedDir←##.FilesAndDirs.PWD                  ⍝ Not myTempDir: on Mac OS PWD resolves /var to /private/var
  {}##.FilesAndDirs.Cd myTempDir,'/aaa'
- →T.GoToTidyUp ##.FilesAndDirs.PWD≢myTempDir,##.FilesAndDirs.CurrentSep,'aaa'
+ →T.GoToTidyUp ##.FilesAndDirs.PWD≢resolvedDir,##.FilesAndDirs.CurrentSep,'aaa'
  {}##.FilesAndDirs.Cd'b b'
- →T.GoToTidyUp ##.FilesAndDirs.PWD≢myTempDir,##.FilesAndDirs.NormalizePath'/aaa/b b'
+ →T.GoToTidyUp ##.FilesAndDirs.PWD≢resolvedDir,##.FilesAndDirs.NormalizePath'/aaa/b b'
  {}##.FilesAndDirs.Cd'..'
- →T.GoToTidyUp ##.FilesAndDirs.PWD≢myTempDir,##.FilesAndDirs.NormalizePath'/aaa'
+ →T.GoToTidyUp ##.FilesAndDirs.PWD≢resolvedDir,##.FilesAndDirs.NormalizePath'/aaa'
  {}##.FilesAndDirs.Cd'b b'
- →T.GoToTidyUp ##.FilesAndDirs.PWD≢myTempDir,##.FilesAndDirs.NormalizePath'/aaa/b b'
+ →T.GoToTidyUp ##.FilesAndDirs.PWD≢resolvedDir,##.FilesAndDirs.NormalizePath'/aaa/b b'
 
  R←T._OK
 

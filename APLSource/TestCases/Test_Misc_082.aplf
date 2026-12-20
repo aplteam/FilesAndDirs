@@ -1,4 +1,4 @@
- R←Test_Misc_082(stopFlag batchFlag);⎕TRAP;wsid;currentDir;tempDir;r
+ R←Test_Misc_082(stopFlag batchFlag);⎕TRAP;wsid;currentDir;tempDir;r;resolvedDir
 ⍝ PolishCurrentDir makes the folder of an absolute WSID the current directory and leaves a relative WSID alone.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
@@ -6,6 +6,9 @@
  wsid←⎕WSID
  currentDir←##.FilesAndDirs.PWD
  tempDir←##.FilesAndDirs.GetTempSubDir⊃⎕SI
+ {}##.FilesAndDirs.Cd tempDir
+ resolvedDir←##.FilesAndDirs.PWD                  ⍝ Not tempDir: on Mac OS PWD resolves /var to /private/var
+ {}##.FilesAndDirs.Cd currentDir
 
  ⎕WSID←'foo'
  →T.GoToTidyUp''≢##.FilesAndDirs.PolishCurrentDir
@@ -23,7 +26,7 @@
  ⎕WSID←tempDir,'/foo'
  r←##.FilesAndDirs.PolishCurrentDir
  →T.GoToTidyUp r≢currentDir
- →T.GoToTidyUp(##.FilesAndDirs.NormalizePath tempDir)≢##.FilesAndDirs.PWD
+ →T.GoToTidyUp resolvedDir≢##.FilesAndDirs.PWD
 
  R←T._OK
 

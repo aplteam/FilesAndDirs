@@ -6,4 +6,6 @@
  list←##.FilesAndDirs.Public
  bool←3 4∊⍨⊃∘##.FilesAndDirs.API.⎕NC¨list
  →T.PassesIf ∧/bool
+
+  R←T._OK
 ⍝Done
