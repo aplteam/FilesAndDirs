@@ -11,14 +11,18 @@
 ⍝   the names of any files and directories.
 ⍝ * A root directory, the current directory and any of its parents are refused with an error, also when
 ⍝   `path` only leads there, like `/tmp/..` or `.`
+⍝ * When `path` is a symbolic link to a directory (on Windows also a junction), only the link is removed and its target is
+⍝   left alone, also when `path` ends with a separator.
+⍝ * A symbolic link (or junction) whose target does not exist is removed as well.
 ⍝ * The function checks whether `path` was successfully removed indeed.
  AssertRemovable path
  path←'expand'NormalizePath path
+ path←DropTrailingSep path   ⍝ With a trailing separator a link to a directory is followed, and the contents of its target would be deleted
  'Wildcard characters are not allowed'⎕SIGNAL 11/⍨∨/'*?'∊path
  rc←0 ⋄ msg←''
  :If ~⎕NEXISTS path
      msg←'Directory does not exist'
- :ElseIf ~IsDir path
+ :ElseIf ~(IsDir path)∨IsDanglingLink path      ⍝ IsDir cannot follow a link whose target is gone; the link itself is removed
      rc←1
      msg←'Not a directory'
  :Else

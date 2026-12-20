@@ -1,0 +1,22 @@
+ R←Test_RmDir_013(stopFlag batchFlag);⎕TRAP;tempDir;target;link;rc
+⍝ RmDir removes a symbolic link (on Windows a junction) whose target does not exist.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ tempDir←##.FilesAndDirs.GetTempSubDir⊃⎕SI
+ target←tempDir,'/target'
+ link←tempDir,'/link'
+ ##.FilesAndDirs.MkDir target
+ target ∆CreateDirLink link
+ ⎕NDELETE target
+ 'Precondition: the link is dangling'Assert ##.FilesAndDirs.IsDanglingLink link
+
+ rc←⊃##.FilesAndDirs.RmDir link
+ →T.GoToTidyUp 0≠rc
+ →T.GoToTidyUp ⎕NEXISTS link                       ⍝ ⎕NEXISTS does not follow the link, so it reports a dangling one too
+
+ R←T._OK
+
+∆TidyUp:
+ {}##.FilesAndDirs.RmDir tempDir
+⍝Done

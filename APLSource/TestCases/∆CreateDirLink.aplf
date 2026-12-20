@@ -1,0 +1,9 @@
+ {r}←target ∆CreateDirLink link
+⍝ Creates `link` pointing to the directory `target`: a junction on Windows, which needs no admin rights, a symbolic link elsewhere.
+ r←⍬
+ :If 'Win'≡APLTreeUtils2.GetOperatingSystem ⍬
+     {}⎕SH'mklink /J "',(##.FilesAndDirs.NormalizePath link),'" "',(##.FilesAndDirs.NormalizePath target),'"'
+ :Else
+     {}⎕SH'ln -s ',(##.FilesAndDirs.QuoteForShell target),' ',##.FilesAndDirs.QuoteForShell link
+ :EndIf
+ 'Link was not created'Assert ⎕NEXISTS link
