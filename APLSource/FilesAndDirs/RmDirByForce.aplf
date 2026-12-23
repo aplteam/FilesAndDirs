@@ -1,4 +1,4 @@
- (rc msg)←RmDirByForce path;buff;flag;i;os;max;qdmx
+ (rc msg)←RmDirByForce path;buff;gone;i;os;max;qdmx;cmd
 ⍝ Removes files and directories by force no matter what, including files that have the read-only flag set.\\
 ⍝ Notes:
 ⍝ * If `path` does not exist `(0 'Directory does not exist')` is returned
@@ -27,13 +27,16 @@
      msg←'Not a directory'
  :Else
      os←⎕C APLTreeUtils2.GetOperatingSystem ⍬
-     max←5    ⍝ Attempts; the delays between them add up to 2 seconds
-     flag←i←0
+     max←3    ⍝ Attempts; after each one WaitForRemoval waits up to half a second
+     i←0
      :Repeat
+         i+←1
          :Trap 11
              :Select os
              :Case 'win'
-                 buff←⎕SH'rmdir /s /q "',(path~'"'),'" 2>&1'
+                 cmd←'rmdir /s /q "',(path~'"'),'"'
+                 cmd,←(i=max)/' 2>&1'   ⍝ Only the last attempt: in a session with the IDE, redirecting stderr made ⎕CMD take 5 seconds
+                 buff←⎕CMD cmd
              :Else
                  buff←⎕SH'rm -f -r -- ',(QuoteForShell path),' 2>&1 </dev/null || true'   ⍝ `|| true`: keep the messages
              :EndSelect
@@ -41,17 +44,12 @@
              qdmx←⎕DMX
              buff←,⊂qdmx.Message
          :EndTrap
-         :If 0≠rc←⎕NEXISTS path
-             :If max=i←i+1
-                 :If 0=≢msg←{2↓∊'; '∘,¨⍵}(0<≢¨buff)/buff
-                     msg←'Removing directory failed'
-                 :EndIf
-                 flag←1
-             :Else
-                 ⎕DL 0.2×i
-             :EndIf
-         :Else
-             flag←1
+         gone←WaitForRemoval path
+     :Until gone∨max=i
+     :If ~gone
+         rc←1
+         :If 0=≢msg←{2↓∊'; '∘,¨⍵}(0<≢¨buff)/buff
+             msg←'Removing directory failed'
          :EndIf
-     :Until flag
+     :EndIf
  :EndIf
