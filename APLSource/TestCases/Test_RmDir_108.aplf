@@ -1,0 +1,35 @@
+ R←Test_RmDir_108(stopFlag batchFlag);⎕TRAP;tempDir;filename;tno;rc;msg;started;elapsed
+⍝ RmDirByForce makes all three attempts and returns the messages when a file in the directory is held open (Windows only).
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ :If 'Win'≢APLTreeUtils2.GetOperatingSystem ⍬
+     R←T._WindowsOnly      ⍝ On Linux and Mac OS an open file does not stop rm
+     :Return
+ :EndIf
+
+ tempDir←##.FilesAndDirs.GetTempSubDir⊃⎕SI
+ filename←tempDir,'/locked.txt'
+ (⊂'x')⎕NPUT filename
+ tno←filename ⎕NTIE 0 18                    ⍝ Read and write, exclusive: rmdir cannot delete the file while it is tied
+ started←⎕AI[⎕IO+2]
+ (rc msg)←##.FilesAndDirs.RmDirByForce tempDir
+ elapsed←⎕AI[⎕IO+2]-started
+ →T.GoToTidyUp 1≠rc
+ →T.GoToTidyUp 0=≢msg
+ →T.GoToTidyUp~⎕NEXISTS filename
+ →T.GoToTidyUp elapsed<1400                 ⍝ Up to half a second of waiting after each of the three attempts
+
+ ⎕NUNTIE tno
+ (rc msg)←##.FilesAndDirs.RmDirByForce tempDir
+ →T.GoToTidyUp 0≠rc
+ →T.GoToTidyUp ⎕NEXISTS tempDir
+
+ R←T._OK
+
+∆TidyUp:
+ :If 0<⎕NC'tno'
+     ⎕NUNTIE tno
+ :EndIf
+ {}##.FilesAndDirs.RmDirByForce tempDir
+⍝Done
