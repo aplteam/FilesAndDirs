@@ -120,21 +120,21 @@ ul li, ol li {margin: 8pt 3pt;}
 </head>
 <body>
 <h1 id="top">Coverage Report</h1>
-<p>Watched: 56 fns/opr within <code>#.FilesAndDirs.FilesAndDirs</code></p>
+<p>Watched: 57 fns/opr within <code>#.FilesAndDirs.FilesAndDirs</code></p>
 <p>The test suite was executed 3 times:</p>
 <table>
 <thead>
 <tr><th>Executed at</th><th>APLVersion</th><th>Memory (MB)</th></tr>
 </thead>
 <tbody>
-<tr><td>2026-12-20 13:34:39</td><td>Mac-64 ⋄ 21.0.55109.0 ⋄ S ⋄ Development</td><td>116</td></tr>
-<tr><td>2026-12-20 13:47:26</td><td>Linux-64 ⋄ 19.0.52383.0 ⋄ S ⋄ Development</td><td>115</td></tr>
-<tr><td>2026-12-20 13:53:46</td><td>Windows-64 ⋄ 18.2.55401.0 ⋄ W ⋄ Development</td><td>111</td></tr>
+<tr><td>2026-12-23 10:33:41</td><td>Windows-64 ⋄ 18.2.55401.0 ⋄ W ⋄ Development</td><td>111</td></tr>
+<tr><td>2026-12-23 10:36:16</td><td>Linux-64 ⋄ 19.0.52383.0 ⋄ S ⋄ Development</td><td>117</td></tr>
+<tr><td>2026-12-23 10:52:02</td><td>Mac-64 ⋄ 21.0.55109.0 ⋄ S ⋄ Development</td><td>116</td></tr>
 </tbody>
 </table>
 <p>Overall 94% of the testable code is covered.</p>
 <p>(Comment lines, empty lines, all <code>:End</code>* lines etc. are ignored)</p>
-<p>41 of the fns/opr are 100% covered.</p>
+<p>42 of the fns/opr are 100% covered.</p>
 <div id="partly-covered" class="keep-together">
 <table id="percent">
 <thead>
@@ -151,7 +151,7 @@ ul li, ol li {margin: 8pt 3pt;}
 <tr><td><a href="#listing_8" title="Link to listing">#.FilesAndDirs.FilesAndDirs.Cd</a></td><td>14, 32</td><td>89</td><td>19</td></tr>
 <tr><td><a href="#listing_9" title="Link to listing">#.FilesAndDirs.FilesAndDirs.GetTempFilename</a></td><td>19, 28</td><td>89</td><td>18</td></tr>
 <tr><td><a href="#listing_10" title="Link to listing">#.FilesAndDirs.FilesAndDirs.Dir</a></td><td>9←≢68-69,71,108,114,132,142-144</td><td>90</td><td>87</td></tr>
-<tr><td><a href="#listing_11" title="Link to listing">#.FilesAndDirs.FilesAndDirs.RmDirByForce</a></td><td>40, 41, 46</td><td>90</td><td>29</td></tr>
+<tr><td><a href="#listing_11" title="Link to listing">#.FilesAndDirs.FilesAndDirs.RmDirByForce</a></td><td>43, 44, 51</td><td>90</td><td>30</td></tr>
 <tr><td><a href="#listing_12" title="Link to listing">#.FilesAndDirs.FilesAndDirs.CheckPath</a></td><td>10</td><td>91</td><td>11</td></tr>
 <tr><td><a href="#listing_13" title="Link to listing">#.FilesAndDirs.FilesAndDirs.IsDir</a></td><td>22</td><td>91</td><td>11</td></tr>
 <tr><td><a href="#listing_14" title="Link to listing">#.FilesAndDirs.FilesAndDirs.IsFile</a></td><td>19</td><td>91</td><td>11</td></tr>
@@ -196,7 +196,8 @@ ul li, ol li {margin: 8pt 3pt;}
 <tr class="fullyCovered"><td><a href="#listing_53" title="Link to listing">#.FilesAndDirs.FilesAndDirs.RealPath</a></td><td></td><td>100</td><td>6</td></tr>
 <tr class="fullyCovered"><td><a href="#listing_54" title="Link to listing">#.FilesAndDirs.FilesAndDirs.RmDir</a></td><td></td><td>100</td><td>31</td></tr>
 <tr class="fullyCovered"><td><a href="#listing_55" title="Link to listing">#.FilesAndDirs.FilesAndDirs.SetParms</a></td><td></td><td>100</td><td>10</td></tr>
-<tr class="fullyCovered"><td><a href="#listing_56" title="Link to listing">#.FilesAndDirs.FilesAndDirs.YoungerThan</a></td><td></td><td>100</td><td>1</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_56" title="Link to listing">#.FilesAndDirs.FilesAndDirs.WaitForRemoval</a></td><td></td><td>100</td><td>8</td></tr>
+<tr class="fullyCovered"><td><a href="#listing_57" title="Link to listing">#.FilesAndDirs.FilesAndDirs.YoungerThan</a></td><td></td><td>100</td><td>1</td></tr>
 </tbody>
 </table>
 </div>
@@ -249,7 +250,7 @@ $(document).ready(function() {
             }
         },
         {
-            text: "Fully covered (41)",
+            text: "Fully covered (42)",
             titleAttr: "100%",
             className: "active",
             action: function ( e, dt, node, config ) {
@@ -263,7 +264,7 @@ $(document).ready(function() {
             }
         },
         {
-            text: "All (56)",
+            text: "All (57)",
             titleAttr: "all",
             className: "active",
             action: function ( e, dt, node, config ) {
@@ -736,34 +737,32 @@ $(document).ready(function() {
 <code> [26]      msg←'Not a directory'</code>
 <code> [27]  :Else</code>
 <code> [28]      os←⎕C APLTreeUtils2.GetOperatingSystem ⍬</code>
-<code> [29]      max←5    ⍝ Attempts; the delays between them add up to 2 seconds</code>
-<code> [30]      flag←i←0</code>
+<code> [29]      max←3    ⍝ Attempts; after each one WaitForRemoval waits up to half a second</code>
+<code> [30]      i←0</code>
 <code> [31]      :Repeat</code>
-<code> [32]          :Trap 11</code>
-<code> [33]              :Select os</code>
-<code> [34]              :Case 'win'</code>
-<code> [35]                  buff←⎕SH'rmdir /s /q "',(path~'"'),'" 2&gt;&amp;1'</code>
-<code> [36]              :Else</code>
-<code> [37]                  buff←⎕SH'rm -f -r -- ',(QuoteForShell path),' 2&gt;&amp;1 &lt;/dev/null || true'   ⍝ `|| true`: keep the messages</code>
-<code> [38]              :EndSelect</code>
-<code> [39]          :Else</code>
-<code class="emphasize">→[40]              qdmx←⎕DMX</code>
-<code class="emphasize">→[41]              buff←,⊂qdmx.Message</code>
-<code> [42]          :EndTrap</code>
-<code> [43]          :If 0≠rc←⎕NEXISTS path</code>
-<code> [44]              :If max=i←i+1</code>
-<code> [45]                  :If 0=≢msg←{2↓∊'; '∘,¨⍵}(0&lt;≢¨buff)/buff</code>
-<code class="emphasize">→[46]                      msg←'Removing directory failed'</code>
-<code> [47]                  :EndIf</code>
-<code> [48]                  flag←1</code>
-<code> [49]              :Else</code>
-<code> [50]                  ⎕DL 0.2×i</code>
-<code> [51]              :EndIf</code>
-<code> [52]          :Else</code>
-<code> [53]              flag←1</code>
-<code> [54]          :EndIf</code>
-<code> [55]      :Until flag</code>
-<code> [56]  :EndIf</code>
+<code> [32]          i+←1</code>
+<code> [33]          :Trap 11</code>
+<code> [34]              :Select os</code>
+<code> [35]              :Case 'win'</code>
+<code> [36]                  cmd←'rmdir /s /q "',(path~'"'),'"'</code>
+<code> [37]                  cmd,←(i=max)/' 2&gt;&amp;1'   ⍝ Only the last attempt: in a session with the IDE, redirecting stderr made ⎕CMD take 5 seconds</code>
+<code> [38]                  buff←⎕CMD cmd</code>
+<code> [39]              :Else</code>
+<code> [40]                  buff←⎕SH'rm -f -r -- ',(QuoteForShell path),' 2&gt;&amp;1 &lt;/dev/null || true'   ⍝ `|| true`: keep the messages</code>
+<code> [41]              :EndSelect</code>
+<code> [42]          :Else</code>
+<code class="emphasize">→[43]              qdmx←⎕DMX</code>
+<code class="emphasize">→[44]              buff←,⊂qdmx.Message</code>
+<code> [45]          :EndTrap</code>
+<code> [46]          gone←WaitForRemoval path</code>
+<code> [47]      :Until gone∨max=i</code>
+<code> [48]      :If ~gone</code>
+<code> [49]          rc←1</code>
+<code> [50]          :If 0=≢msg←{2↓∊'; '∘,¨⍵}(0&lt;≢¨buff)/buff</code>
+<code class="emphasize">→[51]              msg←'Removing directory failed'</code>
+<code> [52]          :EndIf</code>
+<code> [53]      :EndIf</code>
+<code> [54]  :EndIf</code>
 </div>
 <code class="header" id="listing_12">#.FilesAndDirs.FilesAndDirs.CheckPath &mdash; 91%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
 <div class="code-block"><code>  {success}←{new}CheckPath path</code>
@@ -1771,7 +1770,22 @@ $(document).ready(function() {
 <code> [18]  :EndIf</code>
 <code> [19]  r←parms</code>
 </div>
-<code class="header" id="listing_56">#.FilesAndDirs.FilesAndDirs.YoungerThan &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<code class="header" id="listing_56">#.FilesAndDirs.FilesAndDirs.WaitForRemoval &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
+<div class="code-block"><code>  gone←WaitForRemoval path</code>
+<code> [1]  ⍝ Returns 1 as soon as `path` does not exist anymore, and 0 when it still exists after about half a second.\\</code>
+<code> [2]  ⍝ On Windows a directory that `rmdir` has removed can linger as "delete pending" until the last handle on it</code>
+<code> [3]  ⍝ is closed; calling `rmdir` again would not speed that up.</code>
+<code> [4]   polls←10</code>
+<code> [5]   interval←0.05</code>
+<code> [6]   gone←~⎕NEXISTS path</code>
+<code> [7]   i←0</code>
+<code> [8]   :While ~gone</code>
+<code> [9]   :AndIf polls&gt;i←i+1</code>
+<code> [10]      ⎕DL interval</code>
+<code> [11]      gone←~⎕NEXISTS path</code>
+<code> [12]  :EndWhile</code>
+</div>
+<code class="header" id="listing_57">#.FilesAndDirs.FilesAndDirs.YoungerThan &mdash; 100%<a class="float-right no-print no-underline top-links" href="#top" title="Go to the top of the document">&#8607;</a><a  class="float-right no-print no-underline top-links" href="#partly-covered" title="Go to the beginning of 'Partly-covered'">↑</a></code>
 <div class="code-block"><code>  bool←file1 YoungerThan file2</code>
 <code> [1] ⍝ Returns a Boolean with 1 in case `file1` is "younger" than `file2`.\</code>
 <code> [2] ⍝ The "Modified" dates are compared down to the millisecond. How precise they are depends on the file system:</code>
